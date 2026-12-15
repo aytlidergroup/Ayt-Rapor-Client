@@ -29,7 +29,7 @@ body:before{
              radial-gradient(48% 36% at 92% 14%,rgba(175,82,222,.18),transparent 70%),
              radial-gradient(60% 46% at 50% 100%,rgba(52,199,89,.16),transparent 70%);
 }
-.app{max-width:1120px;margin:0 auto}
+.app{max-width:960px;margin:0 auto}
 .head{display:flex;justify-content:space-between;align-items:center;padding:4px 2px 14px;gap:10px}
 .brand{display:flex;align-items:center;gap:11px}
 .logo{width:46px;height:46px;border-radius:13px;background:linear-gradient(135deg,#007aff,#0051d5);color:#fff;font-weight:900;font-size:17px;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 16px -4px rgba(0,122,255,.5)}
@@ -57,7 +57,7 @@ body:before{
 .seg button{flex:1;border:none;background:transparent;font-size:.8rem;font-weight:700;padding:8px 6px;border-radius:9px;color:var(--mut);cursor:pointer}
 .seg button.on{background:var(--sol);color:var(--text);box-shadow:0 2px 6px rgba(0,0,0,.12)}
 input,select,textarea{width:100%;font:inherit;font-size:.9rem;padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:var(--sol);color:var(--text);outline:none}
-textarea{min-height:78px;resize:vertical}
+textarea{min-height:76px;resize:vertical}
 input:focus,select:focus,textarea:focus{border-color:var(--blue)}
 .row{margin-bottom:11px}
 .row label{display:block;font-size:.78rem;font-weight:700;color:var(--mut);margin-bottom:4px}
@@ -75,16 +75,22 @@ input:focus,select:focus,textarea:focus{border-color:var(--blue)}
 .dd .add{color:var(--blue);font-weight:700}
 
 .tag{display:inline-block;font-size:.66rem;font-weight:800;padding:2px 8px;border-radius:999px;background:var(--fld);color:var(--mut);margin-left:5px}
-.tag.alert{background:rgba(220,38,38,.15);color:var(--red)}
-.tag.warn{background:rgba(217,119,6,.15);color:var(--amber)}
+.tag.rapid{background:rgba(220,38,38,.16);color:var(--red)}
+.tag.normal{background:rgba(0,122,255,.14);color:var(--blue)}
+.tag.low{background:rgba(100,116,139,.16);color:var(--mut)}
 .tag.done{background:rgba(22,163,74,.15);color:var(--green)}
+.tag.kind{background:rgba(217,119,6,.15);color:var(--amber)}
 
-.auto-box{background:rgba(0,122,255,.08);border:1px solid rgba(0,122,255,.22);border-radius:14px;padding:11px;margin-bottom:12px;font-size:.82rem}
+.case-card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:10px;box-shadow:0 6px 20px -12px rgba(0,0,0,.16)}
+.case-head{cursor:pointer}
+.resolve-drawer{margin-top:12px;padding-top:12px;border-top:1px dashed var(--line)}
+
+.auto-box{background:rgba(0,122,255,.08);border:1px solid rgba(0,122,255,.22);border-radius:14px;padding:10px;margin-bottom:11px;font-size:.82rem}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 .pchip{border:1px solid var(--line);background:var(--sol);color:var(--text);border-radius:999px;padding:5px 10px;font-size:.76rem;font-weight:700;cursor:pointer}
 .pchip:hover{border-color:var(--blue);color:var(--blue)}
 
-.item-box{background:var(--fld);border-radius:14px;padding:11px;margin-bottom:8px;position:relative}
+.item-box{background:var(--fld);border-radius:14px;padding:10px;margin-bottom:8px;position:relative}
 .item-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
 
 .tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
@@ -111,9 +117,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--blue)}
 
 .toast{position:fixed;top:calc(14px + env(safe-area-inset-top));left:50%;transform:translate(-50%,-150%);transition:.3s;background:var(--sol);border:1px solid var(--line);padding:10px 20px;border-radius:999px;font-weight:700;font-size:.85rem;z-index:99;box-shadow:0 10px 30px rgba(0,0,0,.25)}
 .toast.show{transform:translate(-50%,0)}
-.empty{text-align:center;color:var(--mut);padding:24px;font-size:.88rem}
-.two-col{display:grid;grid-template-columns:1fr;gap:14px}
-@media(min-width:860px){.two-col{grid-template-columns:1fr 1fr;align-items:start}}
+.empty{text-align:center;color:var(--mut);padding:28px 14px;font-size:.9rem}
 </style>
 </head>
 <body>
@@ -124,152 +128,110 @@ input:focus,select:focus,textarea:focus{border-color:var(--blue)}
     <div class="brand">
       <div class="logo">AYT</div>
       <div>
-        <div class="title" id="pageTitle">Rezolvare Reclamații & Vizite</div>
+        <div class="title" id="pageTitle">Rezolvare (Reclamații, Vizite & Întâlniri)</div>
         <div class="status" id="status">Se încarcă datele...</div>
       </div>
     </div>
     <button class="ico" onclick="refreshAll()">↻ Actualizează</button>
   </div>
 
-  <!-- ================= 1. PAGINA DESCHISĂ PENTRU PERSOANA CARE REZOLVĂ ================= -->
+  <!-- ================= 1. PAGINA PERSOANEI CARE REZOLVĂ ================= -->
   <section id="sec-resolve">
     <div class="card" style="border-color:var(--blue)">
       <div class="row" style="margin-bottom:0">
-        <label>Numele persoanei care efectuează soluționarea / vizita</label>
-        <input id="r_staff" list="staffList" placeholder="Scrieți sau alegeți numele dvs..." onchange="saveResolverStaff(this.value)">
+        <label>Scrieți sau alegeți numele dvs. (persoana care rezolvă)</label>
+        <input id="r_staff" list="staffList" placeholder="Introduceți numele dvs. pentru a vedea lista..." autocomplete="off" oninput="onResolverNameChange()" onchange="onResolverNameChange()">
       </div>
     </div>
 
-    <div class="two-col">
-      <!-- Lista reclamațiilor de soluționat -->
-      <div>
-        <div class="seg" style="margin-bottom:10px">
-          <button id="rf0" class="on" onclick="setResFilter('Deschisă')">De rezolvat</button>
-          <button id="rf1" onclick="setResFilter('Soluționată')">Rezolvate</button>
-          <button id="rf2" onclick="setResFilter('ALL')">Toate</button>
-        </div>
-        <input type="search" id="qRes" placeholder="🔍 Caută client sau problemă..." style="margin-bottom:10px" oninput="renderResolveList()">
-        <div id="resolveList"></div>
+    <div id="resolverWorkspace" hidden>
+      <div class="seg" style="margin-bottom:8px">
+        <button id="sf0" class="on" onclick="setStatusFilter('Deschisă')">De rezolvat</button>
+        <button id="sf1" onclick="setStatusFilter('Soluționată')">Rezolvate</button>
+        <button id="sf2" onclick="setStatusFilter('ALL')">Toate</button>
       </div>
 
-      <!-- Programări atribuite + Formular raport & soluționare -->
-      <div>
-        <div class="card">
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
-            <h3 style="font-size:1rem">📅 Vizite Programate</h3>
-            <button class="btn sm sec" onclick="loadResolverAppts()">↻ Actualizează</button>
-          </div>
-          <div id="resApptsList"><div class="empty">Nicio programare activă.</div></div>
-        </div>
-
-        <div class="card">
-          <h3 style="font-size:1rem;margin-bottom:10px">📋 Raport Vizită / Verificare Client</h3>
-          <div class="row"><label>Data</label><input type="date" id="v_date"></div>
-          <div class="row">
-            <label>Client (firmă)</label>
-            <div class="pick">
-              <input id="v_client" placeholder="Caută client..." autocomplete="off" oninput="onClientSelected(this.value)">
-              <div class="dd" id="dd_visit" hidden></div>
-            </div>
-          </div>
-
-          <div id="clientAutoProfile" class="auto-box" hidden></div>
-
-          <div class="row">
-            <label>Adresă / Locație</label>
-            <input id="v_addr" placeholder="Se completează automat dacă există în tabel">
-            <div class="hint" id="addrHint"></div>
-          </div>
-
-          <label style="font-size:.78rem;font-weight:700;color:var(--mut);margin-bottom:6px;display:block">Produse comandate de client</label>
-          <div id="v_items"></div>
-          <button type="button" class="btn sm sec" style="margin-bottom:12px" onclick="addVisitItem()">＋ Adaugă produs</button>
-
-          <div class="row"><label>Observații / Mod de soluționare</label><textarea id="v_notes" placeholder="Detalii constatate și modul de rezolvare..."></textarea></div>
-          <div class="row"><label>Concluzii</label><textarea id="v_conc" placeholder="Concluzia finală..."></textarea></div>
-          <div class="row"><label>Sarcini viitoare</label><input id="v_tasks" placeholder="Pași următori..."></div>
-          <button class="btn" id="btnSaveVisit" onclick="saveVisit()">Salvează Raportul</button>
-        </div>
+      <div class="tools" style="margin-bottom:8px">
+        <select id="kindFilter" style="flex:1;min-width:140px" onchange="renderCases()">
+          <option value="ALL">Tip: Toate (Reclamații, Vizite, Întâlniri)</option>
+          <option value="Reclamație">Doar Reclamații</option>
+          <option value="Vizită">Doar Vizite</option>
+          <option value="Întâlnire">Doar Întâlniri</option>
+        </select>
+        <select id="speedFilter" style="flex:1;min-width:130px" onchange="renderCases()">
+          <option value="ALL">Viteză: Toate</option>
+          <option value="Rapid">⚡ Rapid / Urgent</option>
+          <option value="Normal">🔵 Normal</option>
+          <option value="Scăzut">⚪ Scăzut</option>
+        </select>
       </div>
+
+      <input type="search" id="qCase" placeholder="🔍 Caută client sau motiv..." style="margin-bottom:10px" oninput="renderCases()">
+      <div id="casesList"></div>
+    </div>
+
+    <div id="resolverEmptyPrompt" class="card">
+      <div class="empty">Introduceți numele dvs. mai sus pentru a afișa reclamațiile și întâlnirile/vizitele alocate.</div>
     </div>
   </section>
 
-  <!-- ================= 2. MANAGEMENT (DOAR ÎNREGISTRARE RECLAMAȚIE & PROGRAMARE VIZITĂ) ================= -->
+  <!-- ================= 2. MANAGEMENT (ÎNREGISTRARE RECLAMAȚIE / VIZITĂ / ÎNTÂLNIRI + VITEZĂ) ================= -->
   <section id="sec-mgmt" hidden>
     <div id="mgmtLock" class="card" style="max-width:400px;margin:24px auto;text-align:center">
       <h3 style="margin-bottom:6px">🔒 Acces Management</h3>
-      <p style="font-size:.82rem;color:var(--mut);margin-bottom:12px">Introduceți parola pentru înregistrarea reclamațiilor și programarea vizitelor.</p>
+      <p style="font-size:.82rem;color:var(--mut);margin-bottom:12px">Introduceți parola pentru înregistrarea reclamațiilor, vizitelor și întâlnirilor.</p>
       <input type="password" id="mgmtPass" placeholder="Parolă management" onkeydown="if(event.key==='Enter')unlockMgmt()" style="margin-bottom:10px">
       <button class="btn" onclick="unlockMgmt()">Intră în Management</button>
     </div>
 
     <div id="mgmtPanel" hidden>
-      <div class="two-col">
-        <!-- Formular 1: Înregistrare reclamație -->
-        <div class="card">
-          <h3 style="font-size:1.05rem;margin-bottom:10px">⚠️ Înregistrare Reclamație</h3>
-          <div class="row">
-            <label>Client (firmă)</label>
-            <div class="pick">
-              <input id="m_c_client" placeholder="Caută sau adaugă client..." autocomplete="off">
-              <div class="dd" id="dd_mc" hidden></div>
-            </div>
+      <div class="card" style="max-width:640px;margin:0 auto">
+        <h3 style="font-size:1.08rem;margin-bottom:12px">➕ Înregistrează Caz Nou (Reclamație / Vizită / Întâlnire)</h3>
+
+        <div class="item-grid" style="margin-top:0;margin-bottom:11px">
+          <div>
+            <label style="font-size:.78rem;font-weight:700;color:var(--mut);margin-bottom:4px;display:block">Tip înregistrare</label>
+            <select id="m_kind">
+              <option value="Reclamație">⚠️ Reclamație</option>
+              <option value="Vizită">🚗 Vizită</option>
+              <option value="Întâlnire">🤝 Întâlnire</option>
+            </select>
           </div>
-          <div class="row">
-            <label>Persoana care va rezolva / a preluat</label>
-            <input id="m_c_staff" list="staffList" placeholder="Numele responsabilului">
+          <div>
+            <label style="font-size:.78rem;font-weight:700;color:var(--mut);margin-bottom:4px;display:block">Viteză / Prioritate</label>
+            <select id="m_speed">
+              <option value="Rapid">⚡ Rapid (Urgent)</option>
+              <option value="Normal" selected>🔵 Normal</option>
+              <option value="Scăzut">⚪ Scăzut</option>
+            </select>
           </div>
-          <div class="item-grid" style="margin-top:0;margin-bottom:11px">
-            <div>
-              <label style="font-size:.78rem;font-weight:700;color:var(--mut);margin-bottom:4px;display:block">Tip problemă</label>
-              <select id="m_c_type">
-                <option value="Calitate produs">Calitate produs</option>
-                <option value="Preț / Facturare">Preț / Facturare</option>
-                <option value="Întârziere livrare">Întârziere livrare</option>
-                <option value="Cantitate lipsă">Cantitate lipsă</option>
-                <option value="Altele">Altele</option>
-              </select>
-            </div>
-            <div>
-              <label style="font-size:.78rem;font-weight:700;color:var(--mut);margin-bottom:4px;display:block">Urgență</label>
-              <select id="m_c_prio">
-                <option value="Ridicată">🔴 Ridicată</option>
-                <option value="Medie" selected>🟡 Medie</option>
-                <option value="Scăzută">🟢 Scăzută</option>
-              </select>
-            </div>
-          </div>
-          <div class="row">
-            <label>Descrierea reclamației</label>
-            <textarea id="m_c_desc" placeholder="Scrieți reclamația clientului..."></textarea>
-          </div>
-          <button class="btn" id="btnAddComp" onclick="mgmtAddComplaint()">Înregistrează Reclamația</button>
         </div>
 
-        <!-- Formular 2: Programare vizită -->
-        <div class="card">
-          <h3 style="font-size:1.05rem;margin-bottom:10px">📅 Programare Vizită</h3>
-          <div class="row">
-            <label>Client (firmă)</label>
-            <div class="pick">
-              <input id="m_a_client" placeholder="Caută client..." autocomplete="off">
-              <div class="dd" id="dd_ma" hidden></div>
-            </div>
+        <div class="row">
+          <label>Client (firmă)</label>
+          <div class="pick">
+            <input id="m_client" placeholder="Caută sau adaugă client..." autocomplete="off">
+            <div class="dd" id="dd_mc" hidden></div>
           </div>
-          <div class="row">
-            <label>Persoana programată</label>
-            <input id="m_a_staff" list="staffList" placeholder="Numele persoanei">
-          </div>
-          <div class="row">
-            <label>Data vizitei</label>
-            <input type="date" id="m_a_date">
-          </div>
-          <div class="row">
-            <label>Detalii programare</label>
-            <input id="m_a_note" placeholder="ex: Verificare reclamație / vizită client">
-          </div>
-          <button class="btn" id="btnAddAppt" onclick="mgmtAddAppt()">Salvează Programarea</button>
         </div>
+
+        <div class="item-grid" style="margin-top:0;margin-bottom:11px">
+          <div>
+            <label style="font-size:.78rem;font-weight:700;color:var(--mut);margin-bottom:4px;display:block">Persoana care va rezolva</label>
+            <input id="m_staff" list="staffList" placeholder="Numele responsabilului">
+          </div>
+          <div>
+            <label style="font-size:.78rem;font-weight:700;color:var(--mut);margin-bottom:4px;display:block">Data</label>
+            <input type="date" id="m_date">
+          </div>
+        </div>
+
+        <div class="row">
+          <label>Descriere / Motiv</label>
+          <textarea id="m_desc" placeholder="Detaliați reclamația, motivul vizitei sau subiectul întâlnirii..."></textarea>
+        </div>
+
+        <button class="btn" id="btnAddCase" onclick="mgmtAddCase()">Salvează Înregistrarea</button>
       </div>
     </div>
   </section>
@@ -314,8 +276,8 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function toast(msg) { const t = $('toast'); t.textContent = msg; t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 3200); }
 
-let CLIENTS = [], STAFF = [], VISITS = [], COMPLAINTS = [], SALES = new Map();
-let TYPES = {}, MGMT_PASS = "", IS_ADMIN = false, RES_FILTER = "Deschisă", ACTIVE_APPT_ID = "";
+let CLIENTS = [], STAFF = [], VISITS = [], CASES = [], SALES = new Map();
+let TYPES = {}, MGMT_PASS = "", IS_ADMIN = false, STATUS_FILTER = "Deschisă", EXPANDED_CASE_ID = "";
 try { TYPES = JSON.parse(localStorage.getItem("ayt_city") || "{}"); } catch(e) {}
 
 const S = { type: "all", win: 30, st: null, q: "", open: new Set() };
@@ -346,11 +308,10 @@ function switchTab(tabName) {
   });
 
   if (tabName === 'resolve') {
-    $('pageTitle').textContent = "Rezolvare Reclamații & Vizite";
-    renderResolveList();
-    loadResolverAppts();
+    $('pageTitle').textContent = "Rezolvare (Reclamații, Vizite & Întâlniri)";
+    onResolverNameChange();
   } else if (tabName === 'mgmt') {
-    $('pageTitle').textContent = "Management (Reclamații & Programări)";
+    $('pageTitle').textContent = "Management — Înregistrare";
     $('mgmtLock').hidden = IS_ADMIN;
     $('mgmtPanel').hidden = !IS_ADMIN;
   } else if (tabName === 'stats') {
@@ -364,36 +325,35 @@ function switchTab(tabName) {
 async function refreshAll() {
   $('status').textContent = "Se actualizează...";
   try {
-    const [initRes, compRes] = await Promise.all([callApi("init"), callApi("complaints")]);
+    const [initRes, casesRes] = await Promise.all([callApi("init"), callApi("cases")]);
     VISITS = (initRes.visits || []).reverse();
     const setC = new Set([...(initRes.clients || []), ...VISITS.map(v => v.client)]);
     CLIENTS = [...setC].filter(Boolean).sort((a, b) => a.localeCompare(b));
     STAFF = initRes.staff || [];
     $('staffList').innerHTML = STAFF.map(s => `<option value="${esc(s)}">`).join("");
 
-    COMPLAINTS = (compRes.complaints || []).reverse();
-    const openCnt = COMPLAINTS.filter(c => c.status === "Deschisă").length;
+    CASES = (casesRes.cases || []).reverse();
+    const openCnt = CASES.filter(c => c.status === "Deschisă").length;
     $('openBadge').textContent = openCnt;
     $('openBadge').hidden = openCnt === 0;
-    $('status').textContent = `${openCnt} reclamații deschise · ${CLIENTS.length} clienți`;
+    $('status').textContent = `${openCnt} cazuri deschise · ${CLIENTS.length} clienți`;
 
-    renderResolveList();
-    loadResolverAppts();
-    if ($('v_client').value.trim()) onClientSelected($('v_client').value.trim());
+    onResolverNameChange();
     if (IS_ADMIN) loadStatsData();
   } catch (e) {
     $('status').textContent = "Eroare: " + e.message;
   }
 }
 
-// ==================== PROFIL AUTOMAT CLIENT (ADRESĂ, PRODUSE, MEDIE SĂPTĂMÂNALĂ) ====================
+// ==================== PROFIL AUTOMAT CLIENT ====================
 function getClientAutoData(clientName) {
   const key = String(clientName || "").trim().toLowerCase();
   if (!key) return null;
 
   const clientVisits = VISITS.filter(v => String(v.client || "").trim().toLowerCase() === key);
-  const lastAddrVisit = clientVisits.find(v => String(v.address || "").trim());
-  const existingAddress = lastAddrVisit ? String(lastAddrVisit.address).trim() : "";
+  const clientCases = CASES.filter(c => String(c.client || "").trim().toLowerCase() === key);
+  const lastAddrSource = clientVisits.find(v => String(v.address || "").trim()) || clientCases.find(c => String(c.address || "").trim());
+  const existingAddress = lastAddrSource ? String(lastAddrSource.address).trim() : "";
 
   let matchedSales = [];
   SALES.forEach((rows, k) => {
@@ -436,48 +396,39 @@ function getClientAutoData(clientName) {
   return { existingAddress, topProducts, weeklyAvgKg, totalKg, ordersCount: matchedSales.length };
 }
 
-function onClientSelected(name) {
-  const box = $("clientAutoProfile"), addrInp = $("v_addr"), addrHint = $("addrHint");
-  const info = getClientAutoData(name);
-  if (!info || (!info.existingAddress && !info.topProducts.length && !info.weeklyAvgKg)) {
-    box.hidden = true; addrHint.textContent = ""; return;
-  }
-  if (info.existingAddress) {
-    addrInp.value = info.existingAddress;
-    addrHint.textContent = "✓ Adresa citită automat din tabel.";
-    addrHint.style.color = "var(--green)";
-  } else {
-    addrHint.textContent = "Adresă nouă (se va salva automat).";
-    addrHint.style.color = "var(--mut)";
-  }
+function buildAutoProfileHtml(clientName, caseId) {
+  const info = getClientAutoData(clientName);
+  if (!info || (!info.existingAddress && !info.topProducts.length && !info.weeklyAvgKg)) return "";
 
   const chipsHtml = info.topProducts.length
     ? `<div style="margin-top:6px"><b>Produse comandate (apasă pentru adăugare):</b></div>
        <div class="chips">${info.topProducts.map(p =>
-         `<button type="button" class="pchip" onclick="quickAddProduct('${esc(p.name)}','${p.avgKg || ""}')">＋ ${esc(p.name)} ${p.totalKg ? `(${kgF(p.totalKg)})` : ""}</button>`
+         `<button type="button" class="pchip" onclick="quickAddProduct('${esc(caseId)}','${esc(p.name)}','${p.avgKg || ""}')">＋ ${esc(p.name)} ${p.totalKg ? `(${kgF(p.totalKg)})` : ""}</button>`
        ).join("")}</div>` : "";
 
-  box.innerHTML = `
+  return `<div class="auto-box">
     <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px">
       <span>📊 <b>Medie comandă săptămânală:</b> <span style="color:var(--blue);font-weight:800">${kgF(info.weeklyAvgKg)} / săpt.</span></span>
       <span style="color:var(--mut);font-size:.75rem">Total: ${kgF(info.totalKg)}</span>
-    </div>${chipsHtml}`;
-  box.hidden = false;
+    </div>${chipsHtml}
+  </div>`;
 }
 
-function quickAddProduct(prodName, defaultQty) {
-  const emptyRow = [...document.querySelectorAll("#v_items .item-box")].find(el => !el.querySelector(".vp").value.trim());
+function quickAddProduct(caseId, prodName, defaultQty) {
+  const container = $('items_' + caseId);
+  if (!container) return;
+  const emptyRow = [...container.querySelectorAll('.item-box')].find(el => !el.querySelector('.vp').value.trim());
   if (emptyRow) {
-    emptyRow.querySelector(".vp").value = prodName;
-    if (defaultQty && !emptyRow.querySelector(".vq").value) emptyRow.querySelector(".vq").value = defaultQty;
+    emptyRow.querySelector('.vp').value = prodName;
+    if (defaultQty && !emptyRow.querySelector('.vq').value) emptyRow.querySelector('.vq').value = defaultQty;
   } else {
-    addVisitItem(prodName, defaultQty);
+    addDrawerItem(caseId, prodName, defaultQty);
   }
   toast("＋ Produs adăugat: " + prodName);
 }
 
 // ==================== PICKER ====================
-function setupPicker(inpId, ddId, onPickCallback = null) {
+function setupPicker(inpId, ddId) {
   const inp = $(inpId), dd = $(ddId);
   function show() {
     const raw = inp.value.trim(), v = raw.toLowerCase();
@@ -500,11 +451,9 @@ function setupPicker(inpId, ddId, onPickCallback = null) {
         await callApi("addClient", { name });
         CLIENTS.push(name); CLIENTS.sort((a, b) => a.localeCompare(b));
         toast("✓ Client adăugat: " + name);
-        if (onPickCallback) onPickCallback(name);
       } catch (err) { toast("Eroare: " + err.message); }
     } else if (item.dataset.i !== undefined) {
       inp.value = dd._m[+item.dataset.i];
-      if (onPickCallback) onPickCallback(inp.value);
     }
     dd.hidden = true;
   });
@@ -513,100 +462,128 @@ document.addEventListener("click", e => {
   if (!e.target.closest(".pick")) document.querySelectorAll(".dd").forEach(d => d.hidden = true);
 });
 
-// ==================== REZOLVARE (DESCHIS PENTRU PERSOANA RESPONSABILĂ) ====================
-function saveResolverStaff(val) {
-  localStorage.setItem("ayt_resolver_staff", val.trim());
-  loadResolverAppts();
+// ==================== REZOLVARE (GOL LA ÎNCEPUT, APARE LA SCRIEREA NUMELUI, SE DESCHIDE SUB ITEM) ====================
+function onResolverNameChange() {
+  const name = ($('r_staff').value || "").trim();
+  if (!name) {
+    $('resolverWorkspace').hidden = true;
+    $('resolverEmptyPrompt').hidden = false;
+    EXPANDED_CASE_ID = "";
+    return;
+  }
+  $('resolverWorkspace').hidden = false;
+  $('resolverEmptyPrompt').hidden = true;
+  renderCases();
 }
 
-function setResFilter(f) {
-  RES_FILTER = f;
-  $('rf0').classList.toggle('on', f === 'Deschisă');
-  $('rf1').classList.toggle('on', f === 'Soluționată');
-  $('rf2').classList.toggle('on', f === 'ALL');
-  renderResolveList();
+function setStatusFilter(f) {
+  STATUS_FILTER = f;
+  $('sf0').classList.toggle('on', f === 'Deschisă');
+  $('sf1').classList.toggle('on', f === 'Soluționată');
+  $('sf2').classList.toggle('on', f === 'ALL');
+  renderCases();
 }
 
-function renderResolveList() {
-  const q = ($('qRes').value || "").trim().toLowerCase();
-  const list = COMPLAINTS.filter(c => {
-    if (RES_FILTER !== "ALL" && c.status !== RES_FILTER) return false;
-    if (q && !c.client.toLowerCase().includes(q) && !c.description.toLowerCase().includes(q)) return false;
+function speedWeight(sp) { return sp === "Rapid" ? 1 : (sp === "Normal" ? 2 : 3); }
+function speedBadge(sp) {
+  if (sp === "Rapid") return `<span class="tag rapid">⚡ Rapid</span>`;
+  if (sp === "Scăzut") return `<span class="tag low">⚪ Scăzut</span>`;
+  return `<span class="tag normal">🔵 Normal</span>`;
+}
+function kindIcon(kind) {
+  if (kind === "Vizită") return "🚗 Vizită";
+  if (kind === "Întâlnire") return "🤝 Întâlnire";
+  return "⚠️ Reclamație";
+}
+
+function renderCases() {
+  const staffQuery = ($('r_staff').value || "").trim().toLowerCase();
+  if (!staffQuery) return;
+
+  const q = ($('qCase').value || "").trim().toLowerCase();
+  const kf = $('kindFilter').value;
+  const sf = $('speedFilter').value;
+
+  const list = CASES.filter(c => {
+    const matchesStaff = (c.staff || "").toLowerCase().includes(staffQuery);
+    if (!matchesStaff) return false;
+    if (STATUS_FILTER !== "ALL" && c.status !== STATUS_FILTER) return false;
+    if (kf !== "ALL" && c.kind !== kf) return false;
+    if (sf !== "ALL" && c.speed !== sf) return false;
+    if (q && !c.client.toLowerCase().includes(q) && !(c.description || "").toLowerCase().includes(q)) return false;
     return true;
-  });
+  }).sort((a, b) => speedWeight(a.speed) - speedWeight(b.speed) || b.date.localeCompare(a.date));
 
   if (!list.length) {
-    $('resolveList').innerHTML = `<div class="card"><div class="empty">Nicio reclamație în această categorie.</div></div>`;
+    $('casesList').innerHTML = `<div class="card"><div class="empty">Nu există cazuri pentru «${esc($('r_staff').value.trim())}» în această filtrare.</div></div>`;
     return;
   }
 
-  $('resolveList').innerHTML = list.map(c => {
+  $('casesList').innerHTML = list.map(c => {
     const isOpen = c.status === "Deschisă";
-    const prioCls = c.priority === "Ridicată" ? "alert" : (c.priority === "Medie" ? "warn" : "");
-    return `<div class="card" style="border-left:4px solid ${isOpen ? 'var(--red)' : 'var(--green)'}">
-      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:6px">
-        <div>
-          <b style="font-size:1rem">${esc(c.client)}</b>
-          <span class="tag ${prioCls}">${esc(c.priority)}</span>
-          <span class="tag">${esc(c.type)}</span>
+    const isExpanded = EXPANDED_CASE_ID === c.id;
+    const borderCol = c.speed === "Rapid" && isOpen ? "var(--red)" : (isOpen ? "var(--amber)" : "var(--green)");
+    const autoInfo = getClientAutoData(c.client);
+    const defaultAddr = c.address || (autoInfo ? autoInfo.existingAddress : "") || "";
+
+    let drawerHtml = "";
+    if (isExpanded) {
+      drawerHtml = `<div class="resolve-drawer" onclick="event.stopPropagation()">
+        ${buildAutoProfileHtml(c.client, c.id)}
+        <div class="row">
+          <label>Adresă / Locație (citită automat dacă există)</label>
+          <input id="addr_${c.id}" value="${esc(defaultAddr)}" placeholder="Adresă client">
         </div>
-        <span class="tag ${isOpen ? 'alert' : 'done'}">${esc(c.status)}</span>
+        <label style="font-size:.78rem;font-weight:700;color:var(--mut);margin-bottom:6px;display:block">Produse comandate</label>
+        <div id="items_${c.id}"></div>
+        <button type="button" class="btn sm sec" style="margin-bottom:10px" onclick="addDrawerItem('${esc(c.id)}')">＋ Adaugă produs</button>
+        <div class="row">
+          <label>Soluție / Rezultat rezolvare</label>
+          <textarea id="sol_${c.id}" placeholder="Scrieți soluția aplicată sau rezultatul vizitei/întâlnirii...">${esc(c.solution || "")}</textarea>
+        </div>
+        <div class="row">
+          <label>Sarcini viitoare (opțional)</label>
+          <input id="task_${c.id}" placeholder="Pași următori...">
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn ok" style="flex:1" onclick="submitCaseResolution('${esc(c.id)}','${esc(c.client)}')">✓ Salvează & Marchează Rezolvat</button>
+          <button class="btn sm sec" onclick="toggleCaseDrawer('${esc(c.id)}')">Închide</button>
+        </div>
+      </div>`;
+    }
+
+    return `<div class="case-card" style="border-left:5px solid ${borderCol}">
+      <div class="case-head" onclick="toggleCaseDrawer('${esc(c.id)}')">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:6px">
+          <div>
+            <b style="font-size:1rem">${esc(c.client)}</b>
+            <span class="tag kind">${kindIcon(c.kind)}</span>
+            ${speedBadge(c.speed)}
+          </div>
+          <span class="tag ${isOpen ? 'rapid' : 'done'}">${esc(c.status)}</span>
+        </div>
+        <div style="font-size:.76rem;color:var(--mut);margin-bottom:6px">Data: ${roDate(c.date)} · Responsabil: <b>${esc(c.staff)}</b></div>
+        <p style="font-size:.9rem;background:var(--fld);padding:10px;border-radius:10px">${esc(c.description || "Fără descriere")}</p>
+        ${c.solution ? `<p style="font-size:.86rem;color:var(--green);margin-top:8px"><b>✓ Soluție:</b> ${esc(c.solution)}</p>` : ""}
+        <div style="color:var(--blue);font-size:.78rem;font-weight:700;margin-top:8px">${isExpanded ? "▼ Deschis mai jos" : "▶ Apasă pentru a deschide și rezolva"}</div>
       </div>
-      <div style="font-size:.76rem;color:var(--mut);margin-bottom:6px">Data: ${roDate(c.date)} · Responsabil: <b>${esc(c.staff)}</b></div>
-      <p style="font-size:.9rem;background:var(--fld);padding:10px;border-radius:10px;margin-bottom:8px">${esc(c.description)}</p>
-      ${c.solution ? `<p style="font-size:.86rem;color:var(--green);margin-bottom:8px"><b>✓ Rezolvat (${roDate(c.resolved_date)}):</b> ${esc(c.solution)}</p>` : ""}
-      ${isOpen ? `
-        <div style="display:flex;gap:6px;margin-top:6px">
-          <input id="sol_${c.id}" placeholder="Scrieți soluția / modul de rezolvare..." style="padding:9px 11px;font-size:.85rem">
-          <button class="btn sm ok" onclick="submitSolution('${c.id}')">✓ Marchează Rezolvat</button>
-        </div>
-        <button class="btn sm sec" style="margin-top:8px" onclick="prepareVisitFromComplaint('${esc(c.client)}')">📋 Completează Raport Vizită</button>
-      ` : ""}
+      ${drawerHtml}
     </div>`;
   }).join("");
+
+  if (EXPANDED_CASE_ID && $('items_' + EXPANDED_CASE_ID)) {
+    addDrawerItem(EXPANDED_CASE_ID);
+  }
 }
 
-async function submitSolution(id) {
-  const sol = $('sol_' + id).value.trim();
-  if (!sol) return toast("Scrieți soluția aplicată!");
-  try {
-    await callApi("resolveComplaint", { id, solution: sol, status: "Soluționată" });
-    toast("✓ Reclamația a fost marcată ca soluționată!");
-    await refreshAll();
-  } catch (e) { toast("Eroare: " + e.message); }
+function toggleCaseDrawer(id) {
+  EXPANDED_CASE_ID = (EXPANDED_CASE_ID === id) ? "" : id;
+  renderCases();
 }
 
-function prepareVisitFromComplaint(clientName) {
-  $('v_client').value = clientName;
-  onClientSelected(clientName);
-  $('v_client').scrollIntoView({ behavior: "smooth", block: "center" });
-}
-
-async function loadResolverAppts() {
-  const staff = $('r_staff').value.trim();
-  try {
-    const res = await callApi("myAppts", { staff });
-    const l = res.appts || [];
-    window._resAppts = l;
-    $('resApptsList').innerHTML = l.length ? l.map((a, i) => `
-      <div class="item-box" style="cursor:pointer" onclick="pickApptForVisit(${i})">
-        <div style="display:flex;justify-content:space-between"><b>${esc(a.client)}</b><span class="tag">${roDate(a.date)}</span></div>
-        <div style="font-size:.78rem;color:var(--mut);margin-top:3px">👤 ${esc(a.staff)} ${a.note ? "· " + esc(a.note) : ""}</div>
-        <div style="color:var(--blue);font-size:.78rem;font-weight:700;margin-top:5px">▶ Apasă pentru a încărca în raport</div>
-      </div>`).join("") : `<div class="empty">Nicio programare în așteptare.</div>`;
-  } catch (e) { $('resApptsList').innerHTML = `<div class="empty">${esc(e.message)}</div>`; }
-}
-
-function pickApptForVisit(i) {
-  const a = window._resAppts[i];
-  ACTIVE_APPT_ID = a.id;
-  $('v_client').value = a.client;
-  $('v_date').value = a.date;
-  onClientSelected(a.client);
-  toast("Programare încărcată: " + a.client);
-}
-
-function addVisitItem(prodName = "", qtyVal = "", priceVal = "") {
+function addDrawerItem(caseId, prodName = "", qtyVal = "", priceVal = "") {
+  const container = $('items_' + caseId);
+  if (!container) return;
   const d = document.createElement("div");
   d.className = "item-box";
   d.innerHTML = `<button type="button" onclick="this.parentNode.remove()" style="position:absolute;right:8px;top:8px;border:none;background:none;color:var(--red);font-size:18px;cursor:pointer">×</button>
@@ -615,44 +592,37 @@ function addVisitItem(prodName = "", qtyVal = "", priceVal = "") {
       <input class="vq" type="number" placeholder="Cantitate (kg)" value="${esc(qtyVal)}">
       <input class="vc" type="number" placeholder="Preț" value="${esc(priceVal)}">
     </div>`;
-  $('v_items').appendChild(d);
+  container.appendChild(d);
 }
 
-async function saveVisit() {
-  const staff = $('r_staff').value.trim() || "Responsabil";
-  const client = $('v_client').value.trim();
-  const date = $('v_date').value;
-  if (!client || !date) return toast("Completați clientul și data!");
+async function submitCaseResolution(id, clientName) {
+  const sol = ($('sol_' + id).value || "").trim();
+  if (!sol) return toast("Scrieți soluția / rezultatul!");
 
-  const items = [...document.querySelectorAll("#v_items .item-box")].map(el => ({
-    product: el.querySelector(".vp").value.trim(),
-    qty: el.querySelector(".vq").value,
-    price: el.querySelector(".vc").value
+  const items = [...document.querySelectorAll('#items_' + id + ' .item-box')].map(el => ({
+    product: el.querySelector('.vp').value.trim(),
+    qty: el.querySelector('.vq').value,
+    price: el.querySelector('.vc').value
   })).filter(x => x.product || x.qty || x.price);
 
-  $('btnSaveVisit').disabled = true;
   try {
-    await callApi("addVisit", {
-      data: {
-        date, staff, client,
-        address: $('v_addr').value.trim(),
-        items,
-        notes: $('v_notes').value.trim(),
-        conclusion: $('v_conc').value.trim(),
-        tasks: $('v_tasks').value.trim(),
-        apptId: ACTIVE_APPT_ID
-      }
+    await callApi("resolveCase", {
+      id,
+      client: clientName,
+      staff: ($('r_staff').value || "").trim(),
+      address: ($('addr_' + id).value || "").trim(),
+      items,
+      solution: sol,
+      tasks: ($('task_' + id).value || "").trim(),
+      status: "Soluționată"
     });
-    toast("✓ Raport salvat!");
-    ['v_client', 'v_addr', 'v_notes', 'v_conc', 'v_tasks'].forEach(id => $(id).value = "");
-    $('clientAutoProfile').hidden = true; $('addrHint').textContent = "";
-    $('v_items').innerHTML = ""; addVisitItem(); ACTIVE_APPT_ID = "";
+    toast("✓ Salvat și marcat ca rezolvat!");
+    EXPANDED_CASE_ID = "";
     await refreshAll();
   } catch (e) { toast("Eroare: " + e.message); }
-  $('btnSaveVisit').disabled = false;
 }
 
-// ==================== MANAGEMENT (DOAR ÎNREGISTRARE RECLAMAȚIE & PROGRAMARE VIZITĂ) ====================
+// ==================== MANAGEMENT ====================
 async function unlockMgmt() {
   MGMT_PASS = $('mgmtPass').value;
   try {
@@ -670,44 +640,29 @@ async function unlockMgmt() {
   }
 }
 
-async function mgmtAddComplaint() {
-  const client = $('m_c_client').value.trim();
-  const description = $('m_c_desc').value.trim();
-  if (!client || !description) return toast("Completați clientul și reclamația!");
-  $('btnAddComp').disabled = true;
+async function mgmtAddCase() {
+  const client = $('m_client').value.trim();
+  const description = $('m_desc').value.trim();
+  if (!client) return toast("Selectați clientul!");
+  if (!description) return toast("Scrieți descrierea / motivul!");
+
+  $('btnAddCase').disabled = true;
   try {
-    await callApi("addComplaint", {
+    await callApi("addCase", {
       data: {
+        kind: $('m_kind').value,
+        speed: $('m_speed').value,
         client,
-        staff: $('m_c_staff').value.trim() || "Responsabil",
-        type: $('m_c_type').value,
-        priority: $('m_c_prio').value,
+        staff: $('m_staff').value.trim() || "Responsabil",
+        date: $('m_date').value || iso(new Date()),
         description
       }
     });
-    toast("✓ Reclamație înregistrată!");
-    $('m_c_client').value = ""; $('m_c_desc').value = "";
+    toast("✓ Înregistrare salvată!");
+    $('m_client').value = ""; $('m_desc').value = "";
     await refreshAll();
   } catch (e) { toast("Eroare: " + e.message); }
-  $('btnAddComp').disabled = false;
-}
-
-async function mgmtAddAppt() {
-  const d = {
-    client: $('m_a_client').value.trim(),
-    staff: $('m_a_staff').value.trim(),
-    date: $('m_a_date').value,
-    note: $('m_a_note').value.trim()
-  };
-  if (!d.client || !d.staff || !d.date) return toast("Completați clientul, persoana și data!");
-  $('btnAddAppt').disabled = true;
-  try {
-    await callApi("addAppt", { data: d });
-    toast("✓ Vizită programată!");
-    $('m_a_client').value = ""; $('m_a_note').value = "";
-    await refreshAll();
-  } catch (e) { toast("Eroare: " + e.message); }
-  $('btnAddAppt').disabled = false;
+  $('btnAddCase').disabled = false;
 }
 
 // ==================== STATISTICI (DOAR PENTRU MANAGEMENT) ====================
@@ -779,8 +734,8 @@ function analyzeSales() {
     else if (pct >= CFG.rise && big) { st = "up"; why = `Volum +${Math.round(pct * 100)}%`; }
 
     const info = getClientAutoData(name);
-    const openComps = COMPLAINTS.filter(c => c.client.toLowerCase() === name.toLowerCase() && c.status === "Deschisă");
-    out.push({ name, rows, type, st, why, cur, prev, diff, last, openComps, weeklyAvgKg: info ? info.weeklyAvgKg : 0 });
+    const openCases = CASES.filter(c => c.client.toLowerCase() === name.toLowerCase() && c.status === "Deschisă");
+    out.push({ name, rows, type, st, why, cur, prev, diff, last, openCases, weeklyAvgKg: info ? info.weeklyAvgKg : 0 });
   });
   return out;
 }
@@ -812,7 +767,7 @@ function renderStats() {
     h += l.map(c => {
       const open = S.open.has(c.name);
       const sign = c.diff > 0 ? "+" : c.diff < 0 ? "−" : "";
-      const compTag = c.openComps.length ? `<span class="tag alert">⚠️ ${c.openComps.length} reclamație</span>` : "";
+      const caseTag = c.openCases.length ? `<span class="tag rapid">⚡ ${c.openCases.length} activ</span>` : "";
       let det = "";
       if (open) {
         det = `<div class="det" onclick="event.stopPropagation()">
@@ -823,7 +778,7 @@ function renderStats() {
       return `<div class="cl c-${c.st}" onclick="toggleOpen('${esc(c.name)}')">
         <div class="top">
           <div>
-            <span class="nm">${esc(c.name)}</span><span class="tag">${c.type === "B" ? "București" : "Județ"}</span>${compTag}
+            <span class="nm">${esc(c.name)}</span><span class="tag">${c.type === "B" ? "București" : "Județ"}</span>${caseTag}
             <div class="why">${esc(c.why)}</div>
             <div class="sub">Ultima: ${roDate(c.last)} · Medie/săpt: <b>${kgF(c.weeklyAvgKg)}</b></div>
           </div>
@@ -838,19 +793,10 @@ function renderStats() {
 
 function toggleOpen(n) { S.open.has(n) ? S.open.delete(n) : S.open.add(n); renderStats(); }
 
-// Boot
+// Boot — început gol în pagina de rezolvare până la scrierea numelui
 (() => {
-  const today = iso(new Date());
-  $('v_date').value = today;
-  $('m_a_date').value = today;
-  addVisitItem();
-  setupPicker("v_client", "dd_visit", onClientSelected);
-  setupPicker("m_c_client", "dd_mc");
-  setupPicker("m_a_client", "dd_ma");
-
-  const savedStaff = localStorage.getItem("ayt_resolver_staff") || "";
-  if (savedStaff) $('r_staff').value = savedStaff;
-
+  $('m_date').value = iso(new Date());
+  setupPicker("m_client", "dd_mc");
   refreshAll();
 })();
 </script>
