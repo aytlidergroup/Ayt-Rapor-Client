@@ -37,7 +37,6 @@ body:before{
 .status{font-size:.75rem;color:var(--mut);margin-top:2px}
 .ico{border:none;background:var(--blue);color:#fff;font-weight:700;font-size:.8rem;padding:9px 14px;border-radius:999px;cursor:pointer}
 
-/* Navigation Tabs */
 .nav{
   position:fixed;bottom:calc(12px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);
   display:flex;gap:4px;padding:6px;background:var(--card);backdrop-filter:blur(28px) saturate(180%);
@@ -52,7 +51,6 @@ body:before{
   .nav{top:14px;bottom:auto}
 }
 
-/* Cards & Controls */
 .card{background:var(--card);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border:1px solid var(--line);border-radius:20px;padding:14px;margin-bottom:12px;box-shadow:0 8px 24px -12px rgba(0,0,0,.15)}
 .tools{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap}
 .seg{display:flex;background:var(--fld);border-radius:12px;padding:3px;gap:2px;flex:1;min-width:220px}
@@ -63,6 +61,7 @@ textarea{min-height:80px;resize:vertical}
 input:focus,select:focus,textarea:focus{border-color:var(--blue)}
 .row{margin-bottom:11px}
 .row label{display:block;font-size:.78rem;font-weight:700;color:var(--mut);margin-bottom:4px}
+.hint{font-size:.74rem;color:var(--mut);margin-top:4px}
 .btn{width:100%;border:none;background:var(--blue);color:#fff;font-weight:700;font-size:.92rem;padding:13px;border-radius:14px;cursor:pointer}
 .btn.sm{width:auto;padding:8px 12px;font-size:.78rem;border-radius:10px}
 .btn.sec{background:var(--fld);color:var(--blue)}
@@ -70,7 +69,6 @@ input:focus,select:focus,textarea:focus{border-color:var(--blue)}
 .btn.rd{background:rgba(220,38,38,.14);color:var(--red)}
 .btn:disabled{opacity:.5}
 
-/* Tiles & Client Cards */
 .tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
 @media(min-width:860px){.tiles{grid-template-columns:repeat(4,1fr)}}
 .tile{border:2px solid transparent;background:var(--card);border-radius:18px;padding:13px;text-align:left;cursor:pointer;font:inherit;color:inherit}
@@ -97,21 +95,24 @@ input:focus,select:focus,textarea:focus{border-color:var(--blue)}
 .li{display:flex;justify-content:space-between;font-size:.8rem;padding:4px 0;border-bottom:1px solid var(--line)}
 .li:last-child{border:none}
 
-/* Picker Dropdown */
 .pick{position:relative}
 .dd{position:absolute;top:calc(100% + 4px);left:0;right:0;z-index:30;max-height:220px;overflow-y:auto;background:var(--sol);border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 32px rgba(0,0,0,.25)}
 .dd div{padding:10px 12px;border-bottom:1px solid var(--line);cursor:pointer;font-size:.88rem}
 .dd div:hover{background:var(--fld)}
 .dd .add{color:var(--blue);font-weight:700}
 
-/* Complaint & Visit Items */
+.auto-box{background:rgba(0,122,255,.08);border:1px solid rgba(0,122,255,.22);border-radius:14px;padding:11px;margin-bottom:12px;font-size:.82rem}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.pchip{border:1px solid var(--line);background:var(--sol);color:var(--text);border-radius:999px;padding:5px 10px;font-size:.76rem;font-weight:700;cursor:pointer}
+.pchip:hover{border-color:var(--blue);color:var(--blue)}
+
 .item-box{background:var(--fld);border-radius:14px;padding:11px;margin-bottom:8px;position:relative}
 .item-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
 .toast{position:fixed;top:calc(14px + env(safe-area-inset-top));left:50%;transform:translate(-50%,-150%);transition:.3s;background:var(--sol);border:1px solid var(--line);padding:10px 20px;border-radius:999px;font-weight:700;font-size:.85rem;z-index:99;box-shadow:0 10px 30px rgba(0,0,0,.25)}
 .toast.show{transform:translate(-50%,0)}
 .empty{text-align:center;color:var(--mut);padding:24px;font-size:.88rem}
 .two-col{display:grid;grid-template-columns:1fr;gap:14px}
-@media(min-width:860px){.two-col{grid-template-columns:380px 1fr;align-items:start}}
+@media(min-width:860px){.two-col{grid-template-columns:390px 1fr;align-items:start}}
 </style>
 </head>
 <body>
@@ -147,7 +148,6 @@ input:focus,select:focus,textarea:focus{border-color:var(--blue)}
   <!-- ================= TAB 2: RECLAMAȚII & SOLUȚIONARE ================= -->
   <section id="sec-comp" hidden>
     <div class="two-col">
-      <!-- Formular înregistrare reclamație -->
       <div class="card">
         <h3 style="margin-bottom:10px;font-size:1.05rem">📝 Înregistrează Reclamație Nouă</h3>
         <div class="row">
@@ -188,7 +188,6 @@ input:focus,select:focus,textarea:focus{border-color:var(--blue)}
         <button class="btn" id="btnSaveComp" onclick="saveComplaint()">Salvează Reclamația</button>
       </div>
 
-      <!-- Lista reclamațiilor și rezolvare -->
       <div>
         <div class="seg" style="margin-bottom:10px">
           <button id="cf0" class="on" onclick="setCompFilter('Deschisă')">Deschise</button>
@@ -211,7 +210,6 @@ input:focus,select:focus,textarea:focus{border-color:var(--blue)}
     </div>
 
     <div class="two-col">
-      <!-- Programările mele -->
       <div class="card">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
           <h3 style="font-size:1rem">📅 Programările Mele</h3>
@@ -220,20 +218,27 @@ input:focus,select:focus,textarea:focus{border-color:var(--blue)}
         <div id="myApptsList"><div class="empty">Introduceți numele dvs. mai sus.</div></div>
       </div>
 
-      <!-- Formular raport vizită -->
       <div class="card">
         <h3 style="font-size:1rem;margin-bottom:10px">📋 Raport Vizită Client</h3>
         <div class="row"><label>Data vizitei</label><input type="date" id="v_date"></div>
         <div class="row">
           <label>Client (firmă)</label>
           <div class="pick">
-            <input id="v_client" placeholder="Caută client..." autocomplete="off">
+            <input id="v_client" placeholder="Caută client..." autocomplete="off" oninput="onClientSelected(this.value)">
             <div class="dd" id="dd_visit" hidden></div>
           </div>
         </div>
-        <div class="row"><label>Adresă / Locație</label><input id="v_addr" placeholder="Adresa magazinului / depozitului"></div>
+
+        <!-- Profil automat citit din tabel -->
+        <div id="clientAutoProfile" class="auto-box" hidden></div>
+
+        <div class="row">
+          <label>Adresă / Locație</label>
+          <input id="v_addr" placeholder="Se completează automat dacă există în tabel">
+          <div class="hint" id="addrHint"></div>
+        </div>
         
-        <label style="font-size:.78rem;font-weight:700;color:var(--mut);margin-bottom:6px;display:block">Produse & Concurență (opțional)</label>
+        <label style="font-size:.78rem;font-weight:700;color:var(--mut);margin-bottom:6px;display:block">Produse comandate de client</label>
         <div id="v_items"></div>
         <button type="button" class="btn sm sec" style="margin-bottom:12px" onclick="addVisitItem()">＋ Adaugă produs</button>
 
@@ -285,7 +290,6 @@ input:focus,select:focus,textarea:focus{border-color:var(--blue)}
 
 <datalist id="staffList"></datalist>
 
-<!-- Bottom / Top Navigation -->
 <nav class="nav">
   <button class="on" id="nav-stats" onclick="switchTab('stats')">📊 Statistică</button>
   <button id="nav-comp" onclick="switchTab('comp')">⚠️ Reclamații <span class="badge" id="openCompBadge" hidden>0</span></button>
@@ -295,13 +299,13 @@ input:focus,select:focus,textarea:focus{border-color:var(--blue)}
 
 <script>
 // 🔴 PUNEȚI AICI LINK-UL WEB APP DIN GOOGLE APPS SCRIPT (/exec):
-const API_URL = "https://script.google.com/macros/s/AKfycbxcSh6jgBpq9e9NFWPhjwUpJ9glTkfqPUgXTuFVOLNT0p7J5snqElcULxgeFoSLGq9p/exec";
+const API_URL = "https://script.google.com/macros/s/AKfycbxKvESY15epYu68TDTuMyzby3XZbLf_EWE6_tax8HyForsdRMvNWdMY2yVhGbpblv65/exec";
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function toast(msg) { const t = $('toast'); t.textContent = msg; t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 3200); }
 
-let CLIENTS = [], STAFF = [], SALES = new Map(), COMPLAINTS = [], VISITS = [], APPTS = [];
+let CLIENTS = [], STAFF = [], SALES = new Map(), VISITS = [], COMPLAINTS = [], APPTS = [];
 let TYPES = {}, MGMT_PASS = "", COMP_FILTER = "Deschisă", MGMT_SUB = 0, ACTIVE_APPT_ID = "";
 try { TYPES = JSON.parse(localStorage.getItem("ayt_city") || "{}"); } catch(e) {}
 
@@ -315,7 +319,6 @@ const ST = {
 };
 const ORDER = ["in", "down", "up", "ok"];
 
-// API Helper
 async function callApi(action, extra = {}) {
   const res = await fetch(API_URL, {
     method: "POST",
@@ -327,7 +330,6 @@ async function callApi(action, extra = {}) {
   return json;
 }
 
-// Navigation
 function switchTab(name) {
   ['stats', 'comp', 'field', 'mgmt'].forEach(t => {
     $('sec-' + t).hidden = (t !== name);
@@ -336,9 +338,8 @@ function switchTab(name) {
   if (name === 'field' && $('f_staff').value.trim()) loadMyAppts();
 }
 
-// Initial Load
 async function initAll() {
-  $('status').textContent = "Se încarcă datele...";
+  $('status').textContent = "Se sincronizează datele...";
   try {
     const [salesRes, initRes, compRes] = await Promise.all([
       fetch(API_URL + "?action=sales").then(r => r.json()),
@@ -355,8 +356,9 @@ async function initAll() {
     });
     SALES.forEach(arr => arr.sort((a, b) => b.date.localeCompare(a.date)));
 
-    const allClientNames = new Set([...(initRes.clients || []), ...SALES.keys()]);
-    CLIENTS = [...allClientNames].sort((a, b) => a.localeCompare(b));
+    VISITS = (initRes.visits || []).reverse();
+    const allClientNames = new Set([...(initRes.clients || []), ...SALES.keys(), ...VISITS.map(v => v.client)]);
+    CLIENTS = [...allClientNames].filter(Boolean).sort((a, b) => a.localeCompare(b));
     STAFF = initRes.staff || [];
     $('staffList').innerHTML = STAFF.map(s => `<option value="${esc(s)}">`).join("");
 
@@ -366,13 +368,132 @@ async function initAll() {
     $('status').textContent = `Actualizat · ${SALES.size} clienți activi · ${COMPLAINTS.filter(c => c.status === 'Deschisă').length} reclamații deschise`;
     renderStats();
     renderComplaints();
+    if ($('v_client').value.trim()) onClientSelected($('v_client').value.trim());
   } catch (e) {
     $('status').textContent = "Eroare conexiune: " + e.message;
   }
 }
 
-// ==================== CLIENT PICKER ====================
-function setupPicker(inpId, ddId) {
+// ==================== CITIRE AUTOMATĂ PROFIL CLIENT ====================
+function getClientAutoData(clientName) {
+  const key = String(clientName || "").trim().toLowerCase();
+  if (!key) return null;
+
+  // 1. Adresă existentă din vizitele anterioare
+  const clientVisits = VISITS.filter(v => String(v.client || "").trim().toLowerCase() === key);
+  const lastAddrVisit = clientVisits.find(v => String(v.address || "").trim());
+  const existingAddress = lastAddrVisit ? String(lastAddrVisit.address).trim() : "";
+
+  // 2. Comenzi și produse din tabelul de vânzări + vizite
+  let matchedSales = [];
+  SALES.forEach((rows, k) => {
+    if (k.trim().toLowerCase() === key) matchedSales = matchedSales.concat(rows);
+  });
+
+  const prodMap = new Map(); // produs -> { kg, count, avgKg }
+  matchedSales.forEach(r => {
+    if (!r.produs) return;
+    const cur = prodMap.get(r.produs) || { kg: 0, count: 0 };
+    cur.kg += r.kg;
+    cur.count += 1;
+    prodMap.set(r.produs, cur);
+  });
+
+  clientVisits.forEach(v => {
+    try {
+      const items = JSON.parse(v.items || "[]");
+      items.forEach(it => {
+        const pName = String(it.product || "").trim();
+        if (!pName) return;
+        const q = Number(it.qty) || 0;
+        const cur = prodMap.get(pName) || { kg: 0, count: 0 };
+        cur.kg += q;
+        cur.count += 1;
+        prodMap.set(pName, cur);
+      });
+    } catch(e) {}
+  });
+
+  const topProducts = [...prodMap.entries()]
+    .map(([name, st]) => ({ name, totalKg: st.kg, count: st.count, avgKg: st.count ? Math.round(st.kg / st.count) : "" }))
+    .sort((a, b) => b.totalKg - a.totalKg || b.count - a.count)
+    .slice(0, 8);
+
+  // 3. Calculare medie săptămânală de comandă (kg / săptămână)
+  let weeklyAvgKg = 0;
+  let totalKg = 0;
+  if (matchedSales.length > 0) {
+    totalKg = matchedSales.reduce((s, r) => s + r.kg, 0);
+    const dates = matchedSales.map(r => r.date).sort();
+    const minD = parseD(dates[0]);
+    const maxD = parseD(dates[dates.length - 1]);
+    const spanDays = Math.max(7, Math.round((maxD - minD) / 864e5) + 1);
+    const weeks = Math.max(1, spanDays / 7);
+    weeklyAvgKg = Math.round(totalKg / weeks);
+  }
+
+  return {
+    existingAddress,
+    topProducts,
+    weeklyAvgKg,
+    totalKg,
+    ordersCount: matchedSales.length
+  };
+}
+
+function onClientSelected(name) {
+  const box = $("clientAutoProfile");
+  const addrInp = $("v_addr");
+  const addrHint = $("addrHint");
+  const info = getClientAutoData(name);
+
+  if (!info || (!info.existingAddress && !info.topProducts.length && !info.weeklyAvgKg)) {
+    box.hidden = true;
+    addrHint.textContent = "";
+    return;
+  }
+
+  // Adresă: dacă există în tabel, o completăm automat și nu obligăm rescrierea
+  if (info.existingAddress) {
+    addrInp.value = info.existingAddress;
+    addrHint.textContent = "✓ Adresa citită automat din tabel (existentă).";
+    addrHint.style.color = "var(--green)";
+  } else {
+    addrHint.textContent = "Nu există adresă salvată anterior — va fi salvată la raport.";
+    addrHint.style.color = "var(--mut)";
+  }
+
+  // Produse + Medie săptămânală
+  const chipsHtml = info.topProducts.length
+    ? `<div style="margin-top:6px"><b>Produse comandate frecvent (apasă pentru adăugare):</b></div>
+       <div class="chips">${info.topProducts.map(p =>
+         `<button type="button" class="pchip" onclick="quickAddProduct('${esc(p.name)}','${p.avgKg || ""}')">＋ ${esc(p.name)} ${p.totalKg ? `(${kgF(p.totalKg)})` : ""}</button>`
+       ).join("")}</div>`
+    : "";
+
+  box.innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px">
+      <span>📊 <b>Medie comandă săptămânală:</b> <span style="color:var(--blue);font-size:.92rem;font-weight:800">${kgF(info.weeklyAvgKg)} / săptămână</span></span>
+      <span style="color:var(--mut);font-size:.75rem">Total: ${kgF(info.totalKg)} (${info.ordersCount} comenzi)</span>
+    </div>
+    ${chipsHtml}
+  `;
+  box.hidden = false;
+}
+
+function quickAddProduct(prodName, defaultQty) {
+  const existingEmpty = [...document.querySelectorAll("#v_items .item-box")].find(el => !el.querySelector(".vp").value.trim());
+  if (existingEmpty) {
+    existingEmpty.querySelector(".vp").value = prodName;
+    if (defaultQty && !existingEmpty.querySelector(".vq").value) existingEmpty.querySelector(".vq").value = defaultQty;
+  } else {
+    addVisitItem(prodName, defaultQty);
+  }
+  toast("＋ Produs adăugat: " + prodName);
+}
+
+// ==================== PICKER ====================
+function setupPicker(inpId, ddId, onPickCallback = null) {
   const inp = $(inpId), dd = $(ddId);
   function show() {
     const raw = inp.value.trim(), v = raw.toLowerCase();
@@ -395,9 +516,11 @@ function setupPicker(inpId, ddId) {
         await callApi("addClient", { name });
         CLIENTS.push(name); CLIENTS.sort((a, b) => a.localeCompare(b));
         toast("✓ Client adăugat: " + name);
+        if (onPickCallback) onPickCallback(name);
       } catch (err) { toast("Eroare: " + err.message); }
     } else if (item.dataset.i !== undefined) {
       inp.value = dd._m[+item.dataset.i];
+      if (onPickCallback) onPickCallback(inp.value);
     }
     dd.hidden = true;
   });
@@ -455,8 +578,9 @@ function analyzeSales() {
     else if (gap >= cfg.late) { st = "down"; why = `${gap} zile fără comandă`; }
     else if (pct >= CFG.rise && big) { st = "up"; why = `Volum +${Math.round(pct * 100)}%`; }
 
+    const info = getClientAutoData(name);
     const openComps = COMPLAINTS.filter(c => c.client.toLowerCase() === name.toLowerCase() && c.status === "Deschisă");
-    out.push({ name, rows, type, manual: !!manual, st, why, cur, prev, diff, last, openComps });
+    out.push({ name, rows, type, manual: !!manual, st, why, cur, prev, diff, last, openComps, weeklyAvgKg: info ? info.weeklyAvgKg : 0 });
   });
   return out;
 }
@@ -491,12 +615,13 @@ function renderStats() {
       let det = "";
       if (open) {
         det = `<div class="det" onclick="event.stopPropagation()">
+          <div style="font-size:.78rem;margin-bottom:6px">📊 <b>Medie săptămânală:</b> ${kgF(c.weeklyAvgKg)} / săpt.</div>
           <div style="font-size:.76rem;font-weight:700;color:var(--mut);margin-bottom:4px">ULTIMELE COMENZI</div>
           ${c.rows.slice(0, 5).map(r => `<div class="li"><span>${roDate(r.date)} · ${esc(r.produs)}</span><b>${kgF(r.kg)}</b></div>`).join("")}
           <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:10px">
+            <button class="btn sm sec" onclick="openVisitForClient('${esc(c.name)}')">📋 Raport Vizită</button>
             <button class="btn sm rd" onclick="quickComplaint('${esc(c.name)}')">⚠️ Reclamație</button>
             <button class="btn sm sec" onclick="quickAppt('${esc(c.name)}')">📅 Programează</button>
-            <button class="btn sm sec" onclick="toggleCity('${esc(c.name)}','${c.type}')">${c.type === "B" ? "Mută în Județ" : "Mută în București"}</button>
           </div>
         </div>`;
       }
@@ -505,7 +630,7 @@ function renderStats() {
           <div>
             <span class="nm">${esc(c.name)}</span><span class="tag">${c.type === "B" ? "București" : "Județ"}</span>${compTag}
             <div class="why">${esc(c.why)}</div>
-            <div class="sub">Ultima comandă: ${roDate(c.last)}</div>
+            <div class="sub">Ultima comandă: ${roDate(c.last)} · Medie/săpt: <b>${kgF(c.weeklyAvgKg)}</b></div>
           </div>
           <div class="chg">${c.st === "in" ? kgF(c.prev) + "<small>înainte</small>" : sign + kgF(Math.abs(c.diff)) + `<small>${kgF(c.cur)} acum</small>`}</div>
         </div>${det}
@@ -517,11 +642,15 @@ function renderStats() {
 }
 
 function toggleOpen(n) { S.open.has(n) ? S.open.delete(n) : S.open.add(n); renderStats(); }
-function toggleCity(n, cur) { TYPES[n] = cur === "B" ? "J" : "B"; localStorage.setItem("ayt_city", JSON.stringify(TYPES)); renderStats(); }
 function quickComplaint(client) { $("c_client").value = client; switchTab("comp"); }
 function quickAppt(client) { $("m_client").value = client; switchTab("mgmt"); }
+function openVisitForClient(client) {
+  $("v_client").value = client;
+  onClientSelected(client);
+  switchTab("field");
+}
 
-// ==================== COMPLAINTS (RECLAMAȚII) ====================
+// ==================== COMPLAINTS ====================
 function updateCompBadge() {
   const openCount = COMPLAINTS.filter(c => c.status === "Deschisă").length;
   const b = $("openCompBadge");
@@ -619,20 +748,20 @@ async function resolveComp(id) {
   }
 }
 
-// ==================== FIELD REPORTS (TEREN) ====================
+// ==================== FIELD REPORTS ====================
 function saveLocalStaff(val) {
   localStorage.setItem("ayt_staff", val.trim());
   if (val.trim()) loadMyAppts();
 }
 
-function addVisitItem() {
+function addVisitItem(prodName = "", qtyVal = "", priceVal = "") {
   const d = document.createElement("div");
   d.className = "item-box";
   d.innerHTML = `<button type="button" onclick="this.parentNode.remove()" style="position:absolute;right:8px;top:8px;border:none;background:none;color:var(--red);font-size:18px;cursor:pointer">×</button>
-    <input class="vp" placeholder="Produs" style="margin-bottom:6px">
+    <input class="vp" placeholder="Produs" value="${esc(prodName)}" style="margin-bottom:6px">
     <div class="item-grid" style="margin-top:0">
-      <input class="vq" type="number" placeholder="Vânzare/zi (kg)">
-      <input class="vc" type="number" placeholder="Preț concurență">
+      <input class="vq" type="number" placeholder="Cantitate / medie (kg)" value="${esc(qtyVal)}">
+      <input class="vc" type="number" placeholder="Preț concurență" value="${esc(priceVal)}">
     </div>`;
   $("v_items").appendChild(d);
 }
@@ -659,6 +788,7 @@ function fillFromAppt(i) {
   ACTIVE_APPT_ID = a.id;
   $("v_client").value = a.client;
   $("v_date").value = a.date;
+  onClientSelected(a.client);
   toast("Programare încărcată: " + a.client);
 }
 
@@ -689,7 +819,10 @@ async function saveVisit() {
     });
     toast("✓ Raport vizită salvat!");
     ["v_client", "v_addr", "v_notes", "v_conc", "v_tasks"].forEach(id => $(id).value = "");
+    $("clientAutoProfile").hidden = true;
+    $("addrHint").textContent = "";
     $("v_items").innerHTML = ""; addVisitItem(); ACTIVE_APPT_ID = "";
+    await initAll();
     loadMyAppts();
   } catch (e) { toast("Eroare: " + e.message); }
   $("btnSaveVisit").disabled = false;
@@ -756,20 +889,20 @@ function renderMgmtList() {
     $("mgmtList").innerHTML = VISITS.length ? VISITS.map(v => `
       <div class="item-box">
         <div style="display:flex;justify-content:space-between"><b>${esc(v.client)}</b><span class="tag">${roDate(v.date)} · ${esc(v.staff)}</span></div>
+        ${v.address ? `<div style="font-size:.78rem;color:var(--mut);margin-top:2px">📍 ${esc(v.address)}</div>` : ""}
         ${v.notes ? `<div style="font-size:.82rem;margin-top:4px"><b>Obs:</b> ${esc(v.notes)}</div>` : ""}
         ${v.conclusion ? `<div style="font-size:.82rem;margin-top:2px;color:var(--green)"><b>Concluzie:</b> ${esc(v.conclusion)}</div>` : ""}
       </div>`).join("") : `<div class="empty">Nicio vizită înregistrată.</div>`;
   }
 }
 
-// Boot
 (() => {
   const today = iso(new Date());
   $("v_date").value = today;
   $("m_date").value = today;
   addVisitItem();
   setupPicker("c_client", "dd_comp");
-  setupPicker("v_client", "dd_visit");
+  setupPicker("v_client", "dd_visit", onClientSelected);
   setupPicker("m_client", "dd_mgmt");
 
   const savedStaff = localStorage.getItem("ayt_staff") || "";
