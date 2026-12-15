@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
+<title>AYT System — Statistică, Reclamații & Teren</title>
+<meta name="color-scheme" content="light dark">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<style>
+:root{
+  --bg:#f2f5fa;--card:rgba(255,255,255,.76);--sol:#fff;--line:rgba(15,23,42,.09);
+  --text:#0f172a;--mut:#64748b;--blue:#007aff;--green:#16a34a;--red:#dc2626;--amber:#d97706;--fld:rgba(118,118,128,.12)
+}
+@media(prefers-color-scheme:dark){
+  :root{
+    --bg:#0b0d13;--card:rgba(30,34,46,.76);--sol:#1e222e;--line:rgba(255,255,255,.12);
+    --text:#f5f7fb;--mut:#9ba7ba;--blue:#3b9bff;--green:#34d27b;--red:#ff6b6b;--amber:#ffb340;--fld:rgba(255,255,255,.09)
+  }
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",sans-serif;
+  color:var(--text);background:var(--bg);min-height:100vh;
+  padding:calc(12px + env(safe-area-inset-top)) 14px calc(105px + env(safe-area-inset-bottom));
+}
+body:before{
+  content:"";position:fixed;inset:0;z-index:-1;
+  background:radial-gradient(60% 38% at 12% 0%,rgba(0,122,255,.26),transparent 70%),
+             radial-gradient(48% 36% at 92% 14%,rgba(175,82,222,.20),transparent 70%),
+             radial-gradient(60% 46% at 50% 100%,rgba(52,199,89,.18),transparent 70%);
+}
+.app{max-width:1100px;margin:0 auto}
+.head{display:flex;justify-content:space-between;align-items:center;padding:4px 2px 14px;gap:10px}
+.brand{display:flex;align-items:center;gap:11px}
+.logo{width:46px;height:46px;border-radius:13px;background:linear-gradient(135deg,#007aff,#0051d5);color:#fff;font-weight:900;font-size:17px;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 16px -4px rgba(0,122,255,.5)}
+.title{font-size:1.25rem;font-weight:800;letter-spacing:-.02em}
+.status{font-size:.75rem;color:var(--mut);margin-top:2px}
+.ico{border:none;background:var(--blue);color:#fff;font-weight:700;font-size:.8rem;padding:9px 14px;border-radius:999px;cursor:pointer}
+
+/* Navigation Tabs */
+.nav{
+  position:fixed;bottom:calc(12px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);
+  display:flex;gap:4px;padding:6px;background:var(--card);backdrop-filter:blur(28px) saturate(180%);
+  -webkit-backdrop-filter:blur(28px) saturate(180%);border:1px solid var(--line);border-radius:999px;
+  box-shadow:0 12px 35px rgba(0,0,0,.22);z-index:50;max-width:calc(100vw - 20px);overflow-x:auto
+}
+.nav button{border:none;background:transparent;color:var(--mut);font:inherit;font-weight:700;font-size:.8rem;padding:10px 14px;border-radius:999px;cursor:pointer;white-space:nowrap;display:flex;align-items:center;gap:5px}
+.nav button.on{background:var(--blue);color:#fff}
+.badge{background:var(--red);color:#fff;font-size:.68rem;padding:1px 6px;border-radius:999px;font-weight:800}
+@media(min-width:900px){
+  body{padding-top:82px;padding-bottom:40px}
+  .nav{top:14px;bottom:auto}
+}
+
+/* Cards & Controls */
+.card{background:var(--card);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border:1px solid var(--line);border-radius:20px;padding:14px;margin-bottom:12px;box-shadow:0 8px 24px -12px rgba(0,0,0,.15)}
+.tools{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.seg{display:flex;background:var(--fld);border-radius:12px;padding:3px;gap:2px;flex:1;min-width:220px}
+.seg button{flex:1;border:none;background:transparent;font-size:.8rem;font-weight:700;padding:8px 6px;border-radius:9px;color:var(--mut);cursor:pointer}
+.seg button.on{background:var(--sol);color:var(--text);box-shadow:0 2px 6px rgba(0,0,0,.12)}
+input,select,textarea{width:100%;font:inherit;font-size:.9rem;padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:var(--sol);color:var(--text);outline:none}
+textarea{min-height:80px;resize:vertical}
+input:focus,select:focus,textarea:focus{border-color:var(--blue)}
+.row{margin-bottom:11px}
+.row label{display:block;font-size:.78rem;font-weight:700;color:var(--mut);margin-bottom:4px}
+.btn{width:100%;border:none;background:var(--blue);color:#fff;font-weight:700;font-size:.92rem;padding:13px;border-radius:14px;cursor:pointer}
+.btn.sm{width:auto;padding:8px 12px;font-size:.78rem;border-radius:10px}
+.btn.sec{background:var(--fld);color:var(--blue)}
+.btn.ok{background:var(--green);color:#fff}
+.btn.rd{background:rgba(220,38,38,.14);color:var(--red)}
+.btn:disabled{opacity:.5}
+
+/* Tiles & Client Cards */
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+@media(min-width:860px){.tiles{grid-template-columns:repeat(4,1fr)}}
+.tile{border:2px solid transparent;background:var(--card);border-radius:18px;padding:13px;text-align:left;cursor:pointer;font:inherit;color:inherit}
+.tile.on{border-color:currentColor}
+.tile .n{font-size:2rem;font-weight:800;line-height:1}
+.tile .l{font-size:.86rem;font-weight:800;margin-top:6px}
+.tile .s{font-size:.72rem;color:var(--mut);margin-top:2px}
+.c-in{color:var(--red)}.c-down{color:var(--amber)}.c-up{color:var(--green)}.c-ok{color:var(--blue)}
+
+.grid{display:grid;grid-template-columns:1fr;gap:10px}
+@media(min-width:860px){.grid{grid-template-columns:1fr 1fr}}
+.cl{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:13px;border-left:5px solid currentColor;cursor:pointer}
+.top{display:flex;justify-content:space-between;gap:10px}
+.nm{font-weight:800;font-size:.96rem;color:var(--text)}
+.tag{display:inline-block;font-size:.66rem;font-weight:800;padding:2px 8px;border-radius:999px;background:var(--fld);color:var(--mut);margin-left:5px}
+.tag.alert{background:rgba(220,38,38,.15);color:var(--red)}
+.tag.warn{background:rgba(217,119,6,.15);color:var(--amber)}
+.tag.done{background:rgba(22,163,74,.15);color:var(--green)}
+.why{font-size:.8rem;font-weight:700;margin-top:4px}
+.sub{font-size:.75rem;color:var(--mut);margin-top:3px}
+.chg{font-weight:800;font-size:.9rem;text-align:right;white-space:nowrap}
+.chg small{display:block;font-size:.68rem;color:var(--mut);font-weight:600}
+.det{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);color:var(--text);cursor:default}
+.li{display:flex;justify-content:space-between;font-size:.8rem;padding:4px 0;border-bottom:1px solid var(--line)}
+.li:last-child{border:none}
+
+/* Picker Dropdown */
+.pick{position:relative}
+.dd{position:absolute;top:calc(100% + 4px);left:0;right:0;z-index:30;max-height:220px;overflow-y:auto;background:var(--sol);border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 32px rgba(0,0,0,.25)}
+.dd div{padding:10px 12px;border-bottom:1px solid var(--line);cursor:pointer;font-size:.88rem}
+.dd div:hover{background:var(--fld)}
+.dd .add{color:var(--blue);font-weight:700}
+
+/* Complaint & Visit Items */
+.item-box{background:var(--fld);border-radius:14px;padding:11px;margin-bottom:8px;position:relative}
+.item-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.toast{position:fixed;top:calc(14px + env(safe-area-inset-top));left:50%;transform:translate(-50%,-150%);transition:.3s;background:var(--sol);border:1px solid var(--line);padding:10px 20px;border-radius:999px;font-weight:700;font-size:.85rem;z-index:99;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.toast.show{transform:translate(-50%,0)}
+.empty{text-align:center;color:var(--mut);padding:24px;font-size:.88rem}
+.two-col{display:grid;grid-template-columns:1fr;gap:14px}
+@media(min-width:860px){.two-col{grid-template-columns:380px 1fr;align-items:start}}
+</style>
+</head>
+<body>
+<div class="toast" id="toast"></div>
+
+<div class="app">
+  <div class="head">
+    <div class="brand">
+      <div class="logo">AYT</div>
+      <div>
+        <div class="title">AYT Clienți & Reclamații</div>
+        <div class="status" id="status">Se sincronizează datele...</div>
+      </div>
+    </div>
+    <button class="ico" onclick="initAll()">↻ Actualizează</button>
+  </div>
+
+  <!-- ================= TAB 1: STATISTICĂ CLIENȚI ================= -->
+  <section id="sec-stats">
+    <div class="tools">
+      <div class="seg" id="segCity"></div>
+      <select id="winSel" style="width:auto;min-width:190px" onchange="S.win=+this.value;renderStats()">
+        <option value="7">Săptămâna (Lu–Sâ)</option>
+        <option value="14">14 zile vs 14 anterioare</option>
+        <option value="30" selected>1 lună (30 zile)</option>
+        <option value="60">2 luni (60 zile)</option>
+      </select>
+      <input type="search" id="qStats" placeholder="🔍 Caută client..." style="flex:1;min-width:160px" oninput="S.q=this.value;renderStats()">
+    </div>
+    <div id="statsView"></div>
+  </section>
+
+  <!-- ================= TAB 2: RECLAMAȚII & SOLUȚIONARE ================= -->
+  <section id="sec-comp" hidden>
+    <div class="two-col">
+      <!-- Formular înregistrare reclamație -->
+      <div class="card">
+        <h3 style="margin-bottom:10px;font-size:1.05rem">📝 Înregistrează Reclamație Nouă</h3>
+        <div class="row">
+          <label>Client (firmă)</label>
+          <div class="pick">
+            <input id="c_client" placeholder="Caută sau adaugă client..." autocomplete="off">
+            <div class="dd" id="dd_comp" hidden></div>
+          </div>
+        </div>
+        <div class="row">
+          <label>Cine a preluat reclamația?</label>
+          <input id="c_staff" list="staffList" placeholder="Numele dvs.">
+        </div>
+        <div class="item-grid" style="margin-top:0;margin-bottom:11px">
+          <div>
+            <label style="font-size:.78rem;font-weight:700;color:var(--mut);margin-bottom:4px;display:block">Tip problemă</label>
+            <select id="c_type">
+              <option value="Calitate produs">Calitate produs</option>
+              <option value="Preț / Facturare">Preț / Facturare</option>
+              <option value="Întârziere livrare">Întârziere livrare</option>
+              <option value="Cantitate lipsă">Cantitate lipsă</option>
+              <option value="Altele">Altele</option>
+            </select>
+          </div>
+          <div>
+            <label style="font-size:.78rem;font-weight:700;color:var(--mut);margin-bottom:4px;display:block">Urgență</label>
+            <select id="c_prio">
+              <option value="Ridicată">🔴 Ridicată (Urgent)</option>
+              <option value="Medie" selected>🟡 Medie</option>
+              <option value="Scăzută">🟢 Scăzută</option>
+            </select>
+          </div>
+        </div>
+        <div class="row">
+          <label>Descrierea reclamației</label>
+          <textarea id="c_desc" placeholder="Detaliați problema semnalată de client..."></textarea>
+        </div>
+        <button class="btn" id="btnSaveComp" onclick="saveComplaint()">Salvează Reclamația</button>
+      </div>
+
+      <!-- Lista reclamațiilor și rezolvare -->
+      <div>
+        <div class="seg" style="margin-bottom:10px">
+          <button id="cf0" class="on" onclick="setCompFilter('Deschisă')">Deschise</button>
+          <button id="cf1" onclick="setCompFilter('Soluționată')">Soluționate</button>
+          <button id="cf2" onclick="setCompFilter('ALL')">Toate</button>
+        </div>
+        <input type="search" id="qComp" placeholder="🔍 Caută în reclamații după client sau problemă..." style="margin-bottom:10px" oninput="renderComplaints()">
+        <div id="compList"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TAB 3: TEREN & RAPORT VIZITĂ ================= -->
+  <section id="sec-field" hidden>
+    <div class="card" style="border-color:var(--blue)">
+      <div class="row" style="margin-bottom:0">
+        <label>Numele dvs. (Agent / Personal teren)</label>
+        <input id="f_staff" list="staffList" placeholder="Scrieți sau alegeți numele dvs..." onchange="saveLocalStaff(this.value)">
+      </div>
+    </div>
+
+    <div class="two-col">
+      <!-- Programările mele -->
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+          <h3 style="font-size:1rem">📅 Programările Mele</h3>
+          <button class="btn sm sec" onclick="loadMyAppts()">↻ Actualizează</button>
+        </div>
+        <div id="myApptsList"><div class="empty">Introduceți numele dvs. mai sus.</div></div>
+      </div>
+
+      <!-- Formular raport vizită -->
+      <div class="card">
+        <h3 style="font-size:1rem;margin-bottom:10px">📋 Raport Vizită Client</h3>
+        <div class="row"><label>Data vizitei</label><input type="date" id="v_date"></div>
+        <div class="row">
+          <label>Client (firmă)</label>
+          <div class="pick">
+            <input id="v_client" placeholder="Caută client..." autocomplete="off">
+            <div class="dd" id="dd_visit" hidden></div>
+          </div>
+        </div>
+        <div class="row"><label>Adresă / Locație</label><input id="v_addr" placeholder="Adresa magazinului / depozitului"></div>
+        
+        <label style="font-size:.78rem;font-weight:700;color:var(--mut);margin-bottom:6px;display:block">Produse & Concurență (opțional)</label>
+        <div id="v_items"></div>
+        <button type="button" class="btn sm sec" style="margin-bottom:12px" onclick="addVisitItem()">＋ Adaugă produs</button>
+
+        <div class="row"><label>Observații din teren</label><textarea id="v_notes" placeholder="Ce ați observat la client..."></textarea></div>
+        <div class="row"><label>Concluzii & Soluții</label><textarea id="v_conc" placeholder="Ce s-a stabilit..."></textarea></div>
+        <div class="row"><label>Sarcini viitoare</label><input id="v_tasks" placeholder="De făcut ulterior..."></div>
+        <button class="btn" id="btnSaveVisit" onclick="saveVisit()">Salvează Raportul Vizitei</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TAB 4: MANAGEMENT ================= -->
+  <section id="sec-mgmt" hidden>
+    <div id="mgmtLock" class="card" style="max-width:400px;margin:20px auto;text-align:center">
+      <h3 style="margin-bottom:6px">🔒 Acces Management</h3>
+      <p style="font-size:.82rem;color:var(--mut);margin-bottom:12px">Introduceți parola pentru programări și istoricul vizitelor.</p>
+      <input type="password" id="mgmtPass" placeholder="Parolă (implicit: 1234)" onkeydown="if(event.key==='Enter')unlockMgmt()" style="margin-bottom:10px">
+      <button class="btn" onclick="unlockMgmt()">Deblochează</button>
+    </div>
+
+    <div id="mgmtBody" hidden>
+      <div class="two-col">
+        <div class="card">
+          <h3 style="font-size:1rem;margin-bottom:10px">➕ Programează Vizită / Verificare</h3>
+          <div class="row">
+            <label>Firmă</label>
+            <div class="pick">
+              <input id="m_client" placeholder="Caută client..." autocomplete="off">
+              <div class="dd" id="dd_mgmt" hidden></div>
+            </div>
+          </div>
+          <div class="row"><label>Persoana responsabilă</label><input id="m_staff" list="staffList" placeholder="Nume agent"></div>
+          <div class="row"><label>Data programată</label><input type="date" id="m_date"></div>
+          <div class="row"><label>Motiv / Detalii</label><input id="m_note" placeholder="ex: Verificare reclamație calitate"></div>
+          <button class="btn" onclick="saveAppt()">Salvează Programarea</button>
+        </div>
+
+        <div class="card">
+          <div class="seg" style="margin-bottom:10px">
+            <button id="mt0" class="on" onclick="mgmtSubTab(0)">Programări active</button>
+            <button id="mt1" onclick="mgmtSubTab(1)">Istoric Vizite</button>
+          </div>
+          <div id="mgmtList"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<datalist id="staffList"></datalist>
+
+<!-- Bottom / Top Navigation -->
+<nav class="nav">
+  <button class="on" id="nav-stats" onclick="switchTab('stats')">📊 Statistică</button>
+  <button id="nav-comp" onclick="switchTab('comp')">⚠️ Reclamații <span class="badge" id="openCompBadge" hidden>0</span></button>
+  <button id="nav-field" onclick="switchTab('field')">🚗 Teren</button>
+  <button id="nav-mgmt" onclick="switchTab('mgmt')">⚙️ Management</button>
+</nav>
+
+<script>
+// 🔴 PUNEȚI AICI LINK-UL WEB APP DIN GOOGLE APPS SCRIPT (/exec):
+const API_URL = "https://script.google.com/macros/s/AKfycbxtQj7zlKl-dhwqK1mG9WH-cBkRtuBetf2rrm6NrzPmnUKp19peo22Kq85Lu2qIPJZb/exec";
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function toast(msg) { const t = $('toast'); t.textContent = msg; t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 3200); }
+
+let CLIENTS = [], STAFF = [], SALES = new Map(), COMPLAINTS = [], VISITS = [], APPTS = [];
+let TYPES = {}, MGMT_PASS = "", COMP_FILTER = "Deschisă", MGMT_SUB = 0, ACTIVE_APPT_ID = "";
+try { TYPES = JSON.parse(localStorage.getItem("ayt_city") || "{}"); } catch(e) {}
+
+const S = { type: "all", win: 30, st: null, q: "", open: new Set() };
+const CFG = { B: { late: 3, inact: 10 }, J: { late: 10, inact: 28 }, drop: .25, rise: .25, minKg: 20, bucRate: 3 };
+const ST = {
+  in:   { t: "Inactiv", d: "Nu mai comandă — de recontactat urgent" },
+  down: { t: "Slăbit", d: "Comandă mai puțin sau mai rar" },
+  up:   { t: "Întărit", d: "Comandă mai mult sau client nou" },
+  ok:   { t: "Activ stabil", d: "Ritm normal, fără schimbări mari" }
+};
+const ORDER = ["in", "down", "up", "ok"];
+
+// API Helper
+async function callApi(action, extra = {}) {
+  const res = await fetch(API_URL, {
+    method: "POST",
+    headers: { "Content-Type": "text/plain;charset=utf-8" },
+    body: JSON.stringify(Object.assign({ action, pass: MGMT_PASS }, extra))
+  });
+  const json = await res.json();
+  if (json.error) throw new Error(json.error);
+  return json;
+}
+
+// Navigation
+function switchTab(name) {
+  ['stats', 'comp', 'field', 'mgmt'].forEach(t => {
+    $('sec-' + t).hidden = (t !== name);
+    $('nav-' + t).classList.toggle('on', t === name);
+  });
+  if (name === 'field' && $('f_staff').value.trim()) loadMyAppts();
+}
+
+// Initial Load
+async function initAll() {
+  $('status').textContent = "Se încarcă datele...";
+  try {
+    const [salesRes, initRes, compRes] = await Promise.all([
+      fetch(API_URL + "?action=sales").then(r => r.json()),
+      callApi("init"),
+      callApi("complaints")
+    ]);
+
+    SALES = new Map();
+    (salesRes.records || []).forEach(r => {
+      const kg = Number(r.cant_totala) || (Number(r.cant_avize || 0) + Number(r.cant_facturi || 0));
+      if (!r.date || !r.client || !(kg > 0)) return;
+      if (!SALES.has(r.client)) SALES.set(r.client, []);
+      SALES.get(r.client).push({ date: r.date, produs: r.produs || "", kg });
+    });
+    SALES.forEach(arr => arr.sort((a, b) => b.date.localeCompare(a.date)));
+
+    const allClientNames = new Set([...(initRes.clients || []), ...SALES.keys()]);
+    CLIENTS = [...allClientNames].sort((a, b) => a.localeCompare(b));
+    STAFF = initRes.staff || [];
+    $('staffList').innerHTML = STAFF.map(s => `<option value="${esc(s)}">`).join("");
+
+    COMPLAINTS = (compRes.complaints || []).reverse();
+    updateCompBadge();
+
+    $('status').textContent = `Actualizat · ${SALES.size} clienți activi · ${COMPLAINTS.filter(c => c.status === 'Deschisă').length} reclamații deschise`;
+    renderStats();
+    renderComplaints();
+  } catch (e) {
+    $('status').textContent = "Eroare conexiune: " + e.message;
+  }
+}
+
+// ==================== CLIENT PICKER ====================
+function setupPicker(inpId, ddId) {
+  const inp = $(inpId), dd = $(ddId);
+  function show() {
+    const raw = inp.value.trim(), v = raw.toLowerCase();
+    const matches = CLIENTS.filter(c => c.toLowerCase().includes(v)).slice(0, 35);
+    dd._m = matches;
+    const exact = CLIENTS.some(c => c.toLowerCase() === v);
+    dd.innerHTML = matches.map((c, i) => `<div data-i="${i}">${esc(c)}</div>`).join("") +
+      (raw && !exact ? `<div class="add" data-add="1">＋ Adaugă client nou: «${esc(raw)}»</div>` : "") ||
+      `<div style="color:var(--mut)">Niciun client găsit</div>`;
+    dd.hidden = false;
+  }
+  inp.addEventListener("input", show);
+  inp.addEventListener("focus", show);
+  dd.addEventListener("click", async e => {
+    const item = e.target.closest("div");
+    if (!item) return;
+    if (item.dataset.add) {
+      const name = inp.value.trim();
+      try {
+        await callApi("addClient", { name });
+        CLIENTS.push(name); CLIENTS.sort((a, b) => a.localeCompare(b));
+        toast("✓ Client adăugat: " + name);
+      } catch (err) { toast("Eroare: " + err.message); }
+    } else if (item.dataset.i !== undefined) {
+      inp.value = dd._m[+item.dataset.i];
+    }
+    dd.hidden = true;
+  });
+}
+document.addEventListener("click", e => {
+  if (!e.target.closest(".pick")) document.querySelectorAll(".dd").forEach(d => d.hidden = true);
+});
+
+// ==================== STATS LOGIC ====================
+const pad = n => String(n).padStart(2, "0");
+const iso = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+const parseD = s => { const p = s.split("-"); return new Date(+p[0], +p[1] - 1, +p[2]); };
+const addDays = (s, n) => { const d = parseD(s); d.setDate(d.getDate() + n); return iso(d); };
+const diffDays = (a, b) => Math.round((parseD(b) - parseD(a)) / 864e5);
+const roDate = s => { const p = s.split("-"); return p.length === 3 ? `${p[2]}.${p[1]}.${p[0]}` : s; };
+const kgF = n => Number(n || 0).toLocaleString("ro-RO", { maximumFractionDigits: 0 }) + " kg";
+const dow = s => { const d = parseD(s).getDay(); return d === 0 ? 7 : d; };
+function workGap(a, b) { let n = 0; for (let d = addDays(a, 1); d <= b; d = addDays(d, 1)) if (dow(d) !== 7) n++; return n; }
+
+function periods() {
+  const t = iso(new Date()), W = S.win;
+  if (W === 7) {
+    const anchor = dow(t) === 1 ? addDays(t, -1) : t;
+    const dw = dow(anchor), cs = addDays(anchor, -(dw - 1)), ce = dw === 7 ? addDays(anchor, -1) : anchor;
+    const ps = addDays(cs, -7), pe = addDays(ps, diffDays(cs, ce));
+    return { t, cs, ce, ps, pe };
+  }
+  return { t, cs: addDays(t, -(W - 1)), ce: t, ps: addDays(t, -(2 * W - 1)), pe: addDays(t, -W) };
+}
+
+function autoType(rows) {
+  const last = rows[0].date, first = rows[rows.length - 1].date, start = addDays(last, -59);
+  const ds = new Set(rows.filter(r => r.date >= start).map(r => r.date));
+  const span = Math.min(60, Math.max(14, diffDays(first, last) + 1));
+  return ds.size / span * 7 >= CFG.bucRate ? "B" : "J";
+}
+
+function analyzeSales() {
+  const { t, cs, ce, ps, pe } = periods(), W = S.win;
+  const minKg = W <= 7 ? CFG.minKg / 2 : CFG.minKg;
+  const out = [];
+  SALES.forEach((rows, name) => {
+    const auto = autoType(rows), manual = TYPES[name], type = manual || auto, cfg = CFG[type];
+    let cur = 0, prev = 0; const dc = new Set(), dp = new Set();
+    rows.forEach(r => {
+      if (r.date >= cs && r.date <= ce) { cur += r.kg; dc.add(r.date); }
+      else if (r.date >= ps && r.date <= pe) { prev += r.kg; dp.add(r.date); }
+    });
+    const last = rows[0].date, first = rows[rows.length - 1].date, gap = workGap(last, t);
+    const diff = cur - prev, pct = prev > 0 ? diff / prev : (cur > 0 ? 1 : 0), big = Math.abs(diff) >= minKg;
+    let st = "ok", why = "Ritm normal";
+    if (gap >= cfg.inact) { st = "in"; why = `Nicio comandă de ${gap} zile`; }
+    else if (first >= cs) { st = "up"; why = "Client nou în această perioadă"; }
+    else if (cur === 0 || (pct <= -CFG.drop && big)) { st = "down"; why = `Volum −${Math.round(Math.abs(pct) * 100)}%`; }
+    else if (gap >= cfg.late) { st = "down"; why = `${gap} zile fără comandă`; }
+    else if (pct >= CFG.rise && big) { st = "up"; why = `Volum +${Math.round(pct * 100)}%`; }
+
+    const openComps = COMPLAINTS.filter(c => c.client.toLowerCase() === name.toLowerCase() && c.status === "Deschisă");
+    out.push({ name, rows, type, manual: !!manual, st, why, cur, prev, diff, last, openComps });
+  });
+  return out;
+}
+
+function renderStats() {
+  $("segCity").innerHTML = [["all", "Toți"], ["B", "București"], ["J", "Județ"]]
+    .map(([k, l]) => `<button class="${S.type === k ? "on" : ""}" onclick="S.type='${k}';renderStats()">${l}</button>`).join("");
+
+  let all = analyzeSales();
+  if (S.type !== "all") all = all.filter(c => c.type === S.type);
+  const cnt = {}; ORDER.forEach(k => cnt[k] = all.filter(c => c.st === k));
+
+  let h = `<div class="tiles">` + ORDER.map(k => {
+    const l = cnt[k], kg = l.reduce((s, c) => s + c.cur, 0);
+    return `<button class="tile c-${k} ${S.st === k ? "on" : ""}" onclick="S.st=S.st==='${k}'?null:'${k}';renderStats()">
+      <div class="n">${l.length}</div><div class="l">${ST[k].t}</div><div class="s">${kgF(kg)}</div>
+    </button>`;
+  }).join("") + `</div>`;
+
+  const q = S.q.trim().toLowerCase();
+  ORDER.forEach(k => {
+    if (S.st && S.st !== k) return;
+    let l = cnt[k].slice().sort((a, b) => k === "in" ? b.prev - a.prev : (k === "down" ? a.diff - b.diff : b.diff - a.diff));
+    if (q) l = l.filter(c => c.name.toLowerCase().includes(q));
+    if (!l.length) return;
+
+    h += `<h4 style="margin:14px 4px 6px" class="c-${k}">${ST[k].t} (${l.length}) — <small style="color:var(--mut);font-weight:500">${ST[k].d}</small></h4><div class="grid">`;
+    h += l.map(c => {
+      const open = S.open.has(c.name);
+      const sign = c.diff > 0 ? "+" : c.diff < 0 ? "−" : "";
+      const compTag = c.openComps.length ? `<span class="tag alert">⚠️ ${c.openComps.length} reclamație</span>` : "";
+      let det = "";
+      if (open) {
+        det = `<div class="det" onclick="event.stopPropagation()">
+          <div style="font-size:.76rem;font-weight:700;color:var(--mut);margin-bottom:4px">ULTIMELE COMENZI</div>
+          ${c.rows.slice(0, 5).map(r => `<div class="li"><span>${roDate(r.date)} · ${esc(r.produs)}</span><b>${kgF(r.kg)}</b></div>`).join("")}
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:10px">
+            <button class="btn sm rd" onclick="quickComplaint('${esc(c.name)}')">⚠️ Reclamație</button>
+            <button class="btn sm sec" onclick="quickAppt('${esc(c.name)}')">📅 Programează</button>
+            <button class="btn sm sec" onclick="toggleCity('${esc(c.name)}','${c.type}')">${c.type === "B" ? "Mută în Județ" : "Mută în București"}</button>
+          </div>
+        </div>`;
+      }
+      return `<div class="cl c-${c.st}" onclick="toggleOpen('${esc(c.name)}')">
+        <div class="top">
+          <div>
+            <span class="nm">${esc(c.name)}</span><span class="tag">${c.type === "B" ? "București" : "Județ"}</span>${compTag}
+            <div class="why">${esc(c.why)}</div>
+            <div class="sub">Ultima comandă: ${roDate(c.last)}</div>
+          </div>
+          <div class="chg">${c.st === "in" ? kgF(c.prev) + "<small>înainte</small>" : sign + kgF(Math.abs(c.diff)) + `<small>${kgF(c.cur)} acum</small>`}</div>
+        </div>${det}
+      </div>`;
+    }).join("") + `</div>`;
+  });
+
+  $("statsView").innerHTML = h || `<div class="card"><div class="empty">Nu s-au găsit clienți.</div></div>`;
+}
+
+function toggleOpen(n) { S.open.has(n) ? S.open.delete(n) : S.open.add(n); renderStats(); }
+function toggleCity(n, cur) { TYPES[n] = cur === "B" ? "J" : "B"; localStorage.setItem("ayt_city", JSON.stringify(TYPES)); renderStats(); }
+function quickComplaint(client) { $("c_client").value = client; switchTab("comp"); }
+function quickAppt(client) { $("m_client").value = client; switchTab("mgmt"); }
+
+// ==================== COMPLAINTS (RECLAMAȚII) ====================
+function updateCompBadge() {
+  const openCount = COMPLAINTS.filter(c => c.status === "Deschisă").length;
+  const b = $("openCompBadge");
+  b.textContent = openCount;
+  b.hidden = openCount === 0;
+}
+
+function setCompFilter(f) {
+  COMP_FILTER = f;
+  $("cf0").classList.toggle("on", f === "Deschisă");
+  $("cf1").classList.toggle("on", f === "Soluționată");
+  $("cf2").classList.toggle("on", f === "ALL");
+  renderComplaints();
+}
+
+async function saveComplaint() {
+  const client = $("c_client").value.trim();
+  const description = $("c_desc").value.trim();
+  if (!client || !description) return toast("Completați clientul și descrierea reclamației!");
+  $("btnSaveComp").disabled = true;
+  try {
+    await callApi("addComplaint", {
+      data: {
+        client,
+        staff: $("c_staff").value.trim() || $("f_staff").value.trim(),
+        type: $("c_type").value,
+        priority: $("c_prio").value,
+        description
+      }
+    });
+    toast("✓ Reclamație înregistrată cu succes!");
+    $("c_client").value = ""; $("c_desc").value = "";
+    const res = await callApi("complaints");
+    COMPLAINTS = (res.complaints || []).reverse();
+    updateCompBadge(); renderComplaints(); renderStats();
+  } catch (e) { toast("Eroare: " + e.message); }
+  $("btnSaveComp").disabled = false;
+}
+
+function renderComplaints() {
+  const q = $("qComp").value.trim().toLowerCase();
+  const list = COMPLAINTS.filter(c => {
+    if (COMP_FILTER !== "ALL" && c.status !== COMP_FILTER) return false;
+    if (q && !c.client.toLowerCase().includes(q) && !c.description.toLowerCase().includes(q)) return false;
+    return true;
+  });
+
+  if (!list.length) {
+    $("compList").innerHTML = `<div class="card"><div class="empty">Nicio reclamație în această categorie.</div></div>`;
+    return;
+  }
+
+  $("compList").innerHTML = list.map(c => {
+    const isOpen = c.status === "Deschisă";
+    const prioClass = c.priority === "Ridicată" ? "alert" : (c.priority === "Medie" ? "warn" : "");
+    return `<div class="card" style="border-left:4px solid ${isOpen ? 'var(--red)' : 'var(--green)'}">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:6px">
+        <div>
+          <b style="font-size:1rem">${esc(c.client)}</b>
+          <span class="tag ${prioClass}">${esc(c.priority)}</span>
+          <span class="tag">${esc(c.type)}</span>
+        </div>
+        <span class="tag ${isOpen ? 'alert' : 'done'}">${esc(c.status)}</span>
+      </div>
+      <div style="font-size:.76rem;color:var(--mut);margin-bottom:6px">Data: ${roDate(c.date)} · Preluat de: <b>${esc(c.staff)}</b></div>
+      <p style="font-size:.9rem;background:var(--fld);padding:10px;border-radius:10px;margin-bottom:8px">${esc(c.description)}</p>
+      ${c.solution ? `<p style="font-size:.86rem;color:var(--green);margin-bottom:8px"><b>✓ Soluție (${roDate(c.resolved_date)}):</b> ${esc(c.solution)}</p>` : ""}
+      ${isOpen ? `
+        <div style="display:flex;gap:6px;margin-top:6px">
+          <input id="sol_${c.id}" placeholder="Scrieți soluția aplicată..." style="padding:8px 10px;font-size:.84rem">
+          <button class="btn sm ok" onclick="resolveComp('${c.id}')">✓ Rezolvă</button>
+        </div>
+      ` : ""}
+    </div>`;
+  }).join("");
+}
+
+async function resolveComp(id) {
+  const sol = $("sol_" + id).value.trim();
+  if (!sol) return toast("Scrieți cum a fost soluționată reclamația!");
+  if (!MGMT_PASS) {
+    const p = prompt("Introduceți parola de management pentru a închide reclamația:");
+    if (!p) return;
+    MGMT_PASS = p;
+  }
+  try {
+    await callApi("resolveComplaint", { id, solution: sol, status: "Soluționată" });
+    toast("✓ Reclamație marcată ca soluționată!");
+    const res = await callApi("complaints");
+    COMPLAINTS = (res.complaints || []).reverse();
+    updateCompBadge(); renderComplaints(); renderStats();
+  } catch (e) {
+    MGMT_PASS = "";
+    toast("Eroare: " + e.message);
+  }
+}
+
+// ==================== FIELD REPORTS (TEREN) ====================
+function saveLocalStaff(val) {
+  localStorage.setItem("ayt_staff", val.trim());
+  if (val.trim()) loadMyAppts();
+}
+
+function addVisitItem() {
+  const d = document.createElement("div");
+  d.className = "item-box";
+  d.innerHTML = `<button type="button" onclick="this.parentNode.remove()" style="position:absolute;right:8px;top:8px;border:none;background:none;color:var(--red);font-size:18px;cursor:pointer">×</button>
+    <input class="vp" placeholder="Produs" style="margin-bottom:6px">
+    <div class="item-grid" style="margin-top:0">
+      <input class="vq" type="number" placeholder="Vânzare/zi (kg)">
+      <input class="vc" type="number" placeholder="Preț concurență">
+    </div>`;
+  $("v_items").appendChild(d);
+}
+
+async function loadMyAppts() {
+  const staff = $("f_staff").value.trim();
+  if (!staff) return;
+  $("myApptsList").innerHTML = `<div class="empty">Se încarcă...</div>`;
+  try {
+    const res = await callApi("myAppts", { staff });
+    const l = res.appts || [];
+    window._myAp = l;
+    $("myApptsList").innerHTML = l.length ? l.map((a, i) => `
+      <div class="item-box" style="cursor:pointer" onclick="fillFromAppt(${i})">
+        <div style="display:flex;justify-content:space-between"><b>${esc(a.client)}</b><span class="tag">${roDate(a.date)}</span></div>
+        ${a.note ? `<div style="font-size:.8rem;color:var(--mut);margin-top:4px">${esc(a.note)}</div>` : ""}
+        <div style="color:var(--blue);font-size:.78rem;font-weight:700;margin-top:6px">▶ Apasă pentru a completa raportul</div>
+      </div>`).join("") : `<div class="empty">Nu aveți programări deschise 🎉</div>`;
+  } catch (e) { $("myApptsList").innerHTML = `<div class="empty">${esc(e.message)}</div>`; }
+}
+
+function fillFromAppt(i) {
+  const a = window._myAp[i];
+  ACTIVE_APPT_ID = a.id;
+  $("v_client").value = a.client;
+  $("v_date").value = a.date;
+  toast("Programare încărcată: " + a.client);
+}
+
+async function saveVisit() {
+  const staff = $("f_staff").value.trim();
+  const client = $("v_client").value.trim();
+  const date = $("v_date").value;
+  if (!staff || !client || !date) return toast("Completați numele dvs., clientul și data!");
+
+  const items = [...document.querySelectorAll("#v_items .item-box")].map(el => ({
+    product: el.querySelector(".vp").value.trim(),
+    qty: el.querySelector(".vq").value,
+    price: el.querySelector(".vc").value
+  })).filter(x => x.product || x.qty || x.price);
+
+  $("btnSaveVisit").disabled = true;
+  try {
+    await callApi("addVisit", {
+      data: {
+        date, staff, client,
+        address: $("v_addr").value.trim(),
+        items,
+        notes: $("v_notes").value.trim(),
+        conclusion: $("v_conc").value.trim(),
+        tasks: $("v_tasks").value.trim(),
+        apptId: ACTIVE_APPT_ID
+      }
+    });
+    toast("✓ Raport vizită salvat!");
+    ["v_client", "v_addr", "v_notes", "v_conc", "v_tasks"].forEach(id => $(id).value = "");
+    $("v_items").innerHTML = ""; addVisitItem(); ACTIVE_APPT_ID = "";
+    loadMyAppts();
+  } catch (e) { toast("Eroare: " + e.message); }
+  $("btnSaveVisit").disabled = false;
+}
+
+// ==================== MANAGEMENT ====================
+async function unlockMgmt() {
+  MGMT_PASS = $("mgmtPass").value;
+  try {
+    await callApi("login");
+    $("mgmtLock").hidden = true;
+    $("mgmtBody").hidden = false;
+    loadMgmtData();
+  } catch (e) { toast(e.message); }
+}
+
+async function loadMgmtData() {
+  const [vRes, aRes] = await Promise.all([callApi("visits"), callApi("appts")]);
+  VISITS = (vRes.visits || []).reverse();
+  APPTS = (aRes.appts || []).reverse();
+  renderMgmtList();
+}
+
+function mgmtSubTab(n) {
+  MGMT_SUB = n;
+  $("mt0").classList.toggle("on", n === 0);
+  $("mt1").classList.toggle("on", n === 1);
+  renderMgmtList();
+}
+
+async function saveAppt() {
+  const d = {
+    client: $("m_client").value.trim(),
+    staff: $("m_staff").value.trim(),
+    date: $("m_date").value,
+    note: $("m_note").value.trim()
+  };
+  if (!d.client || !d.staff || !d.date) return toast("Completați toate câmpurile obligatorii!");
+  try {
+    await callApi("addAppt", { data: d });
+    toast("✓ Programare salvată!");
+    $("m_client").value = ""; $("m_note").value = "";
+    loadMgmtData();
+  } catch (e) { toast(e.message); }
+}
+
+async function setApptStatus(id, status) {
+  try { await callApi("setAppt", { id, status }); loadMgmtData(); } catch (e) { toast(e.message); }
+}
+
+function renderMgmtList() {
+  if (MGMT_SUB === 0) {
+    const active = APPTS.filter(a => a.status === "În așteptare");
+    $("mgmtList").innerHTML = active.length ? active.map(a => `
+      <div class="item-box">
+        <div style="display:flex;justify-content:space-between"><b>${esc(a.client)}</b><span class="tag">${roDate(a.date)}</span></div>
+        <div style="font-size:.82rem;color:var(--mut);margin:4px 0">👤 ${esc(a.staff)} ${a.note ? "· " + esc(a.note) : ""}</div>
+        <div style="display:flex;gap:6px;margin-top:6px">
+          <button class="btn sm ok" onclick="setApptStatus('${a.id}','Efectuat')">✓ Efectuat</button>
+          <button class="btn sm rd" onclick="setApptStatus('${a.id}','Anulat')">Anulează</button>
+        </div>
+      </div>`).join("") : `<div class="empty">Nicio programare în așteptare.</div>`;
+  } else {
+    $("mgmtList").innerHTML = VISITS.length ? VISITS.map(v => `
+      <div class="item-box">
+        <div style="display:flex;justify-content:space-between"><b>${esc(v.client)}</b><span class="tag">${roDate(v.date)} · ${esc(v.staff)}</span></div>
+        ${v.notes ? `<div style="font-size:.82rem;margin-top:4px"><b>Obs:</b> ${esc(v.notes)}</div>` : ""}
+        ${v.conclusion ? `<div style="font-size:.82rem;margin-top:2px;color:var(--green)"><b>Concluzie:</b> ${esc(v.conclusion)}</div>` : ""}
+      </div>`).join("") : `<div class="empty">Nicio vizită înregistrată.</div>`;
+  }
+}
+
+// Boot
+(() => {
+  const today = iso(new Date());
+  $("v_date").value = today;
+  $("m_date").value = today;
+  addVisitItem();
+  setupPicker("c_client", "dd_comp");
+  setupPicker("v_client", "dd_visit");
+  setupPicker("m_client", "dd_mgmt");
+
+  const savedStaff = localStorage.getItem("ayt_staff") || "";
+  if (savedStaff) { $("f_staff").value = savedStaff; $("c_staff").value = savedStaff; }
+
+  initAll();
+})();
+</script>
+</body>
+</html>
